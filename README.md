@@ -49,6 +49,12 @@ bash deploy.sh
 
 `deploy.sh`가 하는 일: 계정 확인 → 저장소 존재 확인(없으면 안내 후 종료) → 커밋 → push → Pages 활성화(main / root) → 라이브 URL이 HTTP 200이 될 때까지 대기 → 로컬 파일과 서빙된 파일의 해시가 같은지 확인.
 
+## PWA (홈 화면 앱)
+
+- `manifest.webmanifest` · `sw.js` · `icons/`(apple-touch-icon 180, icon 192/512)로 구성되며, 모두 상대경로(`./...`)라 서브패스 `/daily-briefing/`에서도 그대로 동작합니다.
+- iOS Safari에서 열고 **공유 → 홈 화면에 추가**를 하면 주소창 없는 전체 화면 앱으로 뜹니다(`apple-mobile-web-app-capable`, `black-translucent` + `env(safe-area-inset-*)` 여백).
+- 서비스 워커는 HTML과 Supabase 응답을 캐시로 가두지 않습니다. 페이지는 네트워크 우선(오프라인일 때만 마지막 사본), 외부 출처 요청은 그대로 통과, 같은 출처 정적 파일만 캐시합니다. 그래서 매일 새 브리핑이 그대로 보입니다.
+
 ## 로컬 수정
 
 `index.html` 하나만 고치면 됩니다. CSS 변수는 파일 상단 `:root`에 모여 있습니다.
