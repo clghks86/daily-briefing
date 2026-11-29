@@ -5,7 +5,7 @@
  *  - Supabase·CDN 등 다른 출처(origin) 요청: 손대지 않고 그대로 네트워크로 보낸다.
  *  - 같은 출처의 정적 자산(아이콘·매니페스트): 캐시 우선 + 뒤에서 갱신.
  */
-const VERSION = 'db-pwa-v1';
+const VERSION = 'db-pwa-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const HTML_CACHE = `${VERSION}-html`;
 

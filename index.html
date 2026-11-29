@@ -318,6 +318,53 @@
     .inline-banner .banner-shot{height:auto;aspect-ratio:16/9;max-height:230px}
     .inline-banner .banner-cap{font-size:12px;padding:8px 12px}
   }
+  /* ---------- iOS 홈 화면 추가 안내 (최초 1회) ---------- */
+  .a2hs{
+    position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;
+    padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));
+    pointer-events:none;
+  }
+  .a2hs.on{display:block;pointer-events:auto}
+  /* 배너가 떠 있는 동안 페이지 끝부분이 가리지 않도록 아래 여백 확보 */
+  body.a2hs-open{padding-bottom:calc(var(--a2hs-h,0px) + 26px + env(safe-area-inset-bottom,0px))}
+  .a2hs-card{
+    position:relative;max-width:540px;margin:0 auto;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 16px 40px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.04);
+    padding:15px 15px 13px;
+    animation:a2hs-in .34s cubic-bezier(.22,.9,.3,1) both;
+  }
+  @keyframes a2hs-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .a2hs-head{display:flex;align-items:center;gap:10px;padding-right:30px}
+  .a2hs-badge{
+    flex:none;display:flex;align-items:center;justify-content:center;
+    width:32px;height:32px;border-radius:9px;
+    background:var(--accent-soft);color:#9dc0ff;border:1px solid rgba(91,140,255,.28);
+  }
+  .a2hs-title{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.25px;color:var(--txt)}
+  .a2hs-desc{
+    margin:9px 0 13px;font-size:12.8px;line-height:1.62;color:var(--txt-dim);
+  }
+  .a2hs-desc .a2hs-share{
+    display:inline-block;vertical-align:-3px;margin:0 1px;color:var(--gold);
+  }
+  .a2hs-desc b{color:var(--txt);font-weight:700}
+  .a2hs-actions{display:flex;align-items:center;gap:8px}
+  .a2hs-never{
+    font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+    background:var(--card-hover);color:var(--txt-dim);border:1px solid var(--line);
+    border-radius:9px;padding:8px 14px;transition:background .15s ease,color .15s ease;
+  }
+  .a2hs-never:hover{background:#1f2a3c;color:var(--txt)}
+  .a2hs-x{
+    position:absolute;top:8px;right:8px;width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:transparent;border:0;border-radius:8px;color:var(--muted);
+    padding:0;transition:background .15s ease,color .15s ease;
+  }
+  .a2hs-x:hover{background:var(--card-hover);color:var(--txt)}
+  .a2hs-x svg{width:14px;height:14px;display:block}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -393,6 +440,32 @@
     <span>1인용 개인 대시보드</span>
   </footer>
 </main>
+
+<!-- iOS Safari 최초 1회 — 홈 화면에 추가(PWA) 안내 -->
+<div class="a2hs" id="iosA2HS" role="dialog" aria-modal="false" aria-labelledby="iosA2HSTitle" aria-describedby="iosA2HSDesc">
+  <div class="a2hs-card">
+    <button type="button" class="a2hs-x" id="iosA2HSClose" aria-label="닫기">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.5 2.5l9 9M11.5 2.5l-9 9" />
+      </svg>
+    </button>
+    <div class="a2hs-head">
+      <span class="a2hs-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2.6" width="14" height="18.8" rx="3.2" />
+          <path d="M12 8.2v7M8.5 11.7h7" />
+        </svg>
+      </span>
+      <p class="a2hs-title" id="iosA2HSTitle">홈 화면에 추가해서 앱처럼 보기</p>
+    </div>
+    <p class="a2hs-desc" id="iosA2HSDesc">
+      하단 공유 버튼<svg class="a2hs-share" viewBox="0 0 16 20" width="13" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8v9.4" /><path d="M4.7 5.1L8 1.8l3.3 3.3" /><path d="M3.1 8.4h-.9c-.44 0-.8.36-.8.8v8.2c0 .44.36.8.8.8h11.6c.44 0 .8-.36.8-.8V9.2c0-.44-.36-.8-.8-.8h-.9" /></svg> → <b>“홈 화면에 추가”</b>를 누르면 주소창 없이 바로 열 수 있어요.
+    </p>
+    <div class="a2hs-actions">
+      <button type="button" class="a2hs-never" id="iosA2HSNever">다시 보지 않기</button>
+    </div>
+  </div>
+</div>
 
 <div class="lightbox" id="lightbox"><img alt="" id="lightboxImg" /></div>
 
@@ -1136,6 +1209,49 @@
   });
 
   loadData();
+})();
+</script>
+<script>
+/* iOS Safari · 최초 1회 홈 화면 추가(PWA) 안내
+ * 노출 조건: iOS + Safari + 홈 화면 앱(standalone) 아님 + 아직 닫지 않음 */
+(function () {
+  "use strict";
+  var KEY = "db_ios_a2hs_dismissed";
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isSafari = !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  var isStandalone = !!window.navigator.standalone ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  var dismissed = false;
+  try { dismissed = !!localStorage.getItem(KEY); } catch (e) { dismissed = false; }
+  if (!isIOS || !isSafari || isStandalone || dismissed) return;
+
+  var el = document.getElementById("iosA2HS");
+  if (!el) return;
+
+  function show() {
+    el.classList.add("on");
+    document.body.classList.add("a2hs-open");
+    var card = el.querySelector(".a2hs-card");
+    if (card) document.documentElement.style.setProperty("--a2hs-h", card.offsetHeight + "px");
+  }
+
+  var timer = setTimeout(show, 700);
+
+  function close() {
+    clearTimeout(timer);
+    el.classList.remove("on");
+    document.body.classList.remove("a2hs-open");
+    try { localStorage.setItem(KEY, new Date().toISOString()); } catch (e) { /* 저장 불가 시에도 닫기만 */ }
+  }
+
+  var never = document.getElementById("iosA2HSNever");
+  if (never) never.addEventListener("click", close);
+  var x = document.getElementById("iosA2HSClose");
+  if (x) x.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && el.classList.contains("on")) close();
+  });
 })();
 </script>
 <script>
