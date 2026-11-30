@@ -7,6 +7,20 @@
 <title>데일리 브리핑 · 경제·코인·금 대시보드</title>
 <meta name="description" content="매일 쌓이는 경제·암호화폐·금 브리핑을 한 화면에서 보는 대시보드" />
 
+<!-- Google Analytics 4 (데일리 브리핑 속성, 측정 ID G-TFJ688Z49W) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TFJ688Z49W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // 광고 신호·개인화 신호는 쓰지 않고, IP 익명화(GA4 기본)만 유지한다.
+  gtag('config', 'G-TFJ688Z49W', {
+    anonymize_ip: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
+
 <!-- PWA (iOS Safari 홈 화면 추가 대응) -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -486,6 +500,14 @@
 
   var state = { rows: [], byDate: {}, date: null, chart: null, tab: "index" };
 
+  // ── 분석(GA4) ──────────────────────────────────────────
+  // gtag.js 가 차단·실패해도 화면 동작에는 영향이 없도록 감싼다.
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    } catch (e) { /* 분석 실패는 무시 */ }
+  }
+
   // ── 유틸 ────────────────────────────────────────────────
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function num(v) { return isNum(v) ? v : (v !== null && v !== undefined && v !== "" && isFinite(Number(v)) ? Number(v) : null); }
@@ -611,6 +633,7 @@
       btn.innerHTML = dateLabel(d) + (d === t ? '<span class="today">오늘</span>' : "");
       btn.addEventListener("click", function () {
         if (state.date === d) return;
+        track("briefing_date_select", { briefing_date: d });
         state.date = d;
         $$(".pill", box).forEach(function (p) {
           p.setAttribute("aria-pressed", p.dataset.date === d ? "true" : "false");
@@ -835,6 +858,7 @@
       b.dataset.tab = t.id;
       b.textContent = t.label;
       b.addEventListener("click", function () {
+        if (state.tab !== t.id) track("chart_tab_select", { tab_id: t.id, tab_label: t.label });
         state.tab = t.id;
         renderChartTabs();
         renderChart();
