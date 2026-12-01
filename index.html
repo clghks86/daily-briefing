@@ -1327,7 +1327,7 @@
     var title = (en && en.title) ? en.title : row.title;
     if (title) {
       // 상단 브랜드와 겹치는 "[데일리 브리핑]" 꼬리표만 제거
-      var clean = String(title).replace(/^\s*\[?\s*데일리\s*브리핑\s*\]?\s*/, "").trim() || String(title);
+      var clean = String(title).replace(/^\s*\[?\s*(?:데일리\s*브리핑|Daily\s*Briefing)\s*\]?\s*/i, "").trim() || String(title);
       html += '<p class="headline">' + esc(clean) + "</p>";
     }
     var sum = (en && en.summary) ? en.summary : row.summary;
