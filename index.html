@@ -167,7 +167,9 @@
   .kpi:hover{border-color:#2b3849;background:var(--card-hover)}
   .kpi .k-label{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi .k-value{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:5px;font-variant-numeric:tabular-nums;line-height:1.15;word-break:break-word}
+  .kpi .k-value.krw{font-size:19px;letter-spacing:-.035em;white-space:nowrap}
   .kpi .k-sub{font-size:11.8px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+  .kpi .basis-tag{display:inline-block;margin-left:5px;font-size:11px;font-weight:700;color:#8fa6c4;letter-spacing:0;vertical-align:1px}
   .badge{
     display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;
     padding:2.5px 7px;border-radius:7px;margin-top:7px;font-variant-numeric:tabular-nums;
@@ -321,6 +323,7 @@
     .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .kpi{padding:11px 11px 10px}
     .kpi .k-value{font-size:18px}
+    .kpi .k-value.krw{font-size:15.5px}
     .kpi .k-label{font-size:11.5px}
     .fear{grid-column:span 2;gap:12px}
     .fear .fg-num{font-size:28px}
@@ -747,12 +750,18 @@
       var cards = "";
       g.items.forEach(function (it) {
         var v = num(row[it.k]);
-        if (v === null) return;
-        var valTxt = (it.pre || "") + fmt(v, it.dec) + (it.suf || "");
-        var sub = "";
-        if (it.krw) {
-          var kr = num(row[it.krw]);
-          if (kr !== null) sub = "₩" + fmt(kr, 0);
+        // 코인은 원화 시세(it.krw)를 주 표시로 쓰고 달러 시세는 서브텍스트로 내린다.
+        // 원화 시세가 없는 옛 행은 기존처럼 달러 표시로 폴백한다.
+        var kr = it.krw ? num(row[it.krw]) : null;
+        if (v === null && kr === null) return;
+        var valTxt, sub = "", valCls = "", basisTag = false;
+        if (kr !== null) {
+          valTxt = "₩" + fmt(kr, 0);
+          valCls = " krw";
+          basisTag = true;
+          sub = v !== null ? "달러 $" + fmt(v, it.dec) : "";
+        } else {
+          valTxt = (it.pre || "") + fmt(v, it.dec) + (it.suf || "");
         }
         if (it.k === "gold_krx_krw" && d.gold_etf) {
           var ge = d.gold_etf;
@@ -774,8 +783,9 @@
         cards +=
           '<div class="kpi">' +
           '<div class="k-label" title="' + esc(it.label) + '">' + esc(it.label) + "</div>" +
-          '<div class="k-value">' + esc(valTxt) + "</div>" +
+          '<div class="k-value' + valCls + '">' + esc(valTxt) + "</div>" +
           (it.ck !== undefined ? badge(row[it.ck]) : "") +
+          (basisTag ? '<span class="basis-tag" title="등락률은 원화(전일 대비) 기준입니다">원화 기준</span>' : "") +
           (sub ? '<div class="k-sub">' + esc(sub) + "</div>" : "") +
           "</div>";
       });
