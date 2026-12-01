@@ -105,29 +105,129 @@
   .nav a:hover{color:var(--txt);text-decoration:none}
   .nav a.on{color:var(--txt);box-shadow:inset 0 -2px 0 var(--accent)}
 
-  /* ---------- date pills ---------- */
-  .datebar{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
-  .datebar .lbl{font-size:12px;color:var(--muted);letter-spacing:.02em;flex:none;text-transform:uppercase}
-  .dates{
-    display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;flex:1;
-    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  /* ---------- language switch ---------- */
+  .brand-right{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .meta{margin-left:0}
+  .lang-switch{
+    display:inline-flex;align-items:center;gap:2px;padding:2px;flex:none;
+    background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;
   }
-  .dates::-webkit-scrollbar{height:6px}
-  .dates::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-  .pill{
-    flex:none;display:inline-flex;align-items:center;gap:6px;
-    padding:8px 13px;border-radius:999px;cursor:pointer;
-    background:var(--card);border:1px solid var(--line);
-    color:var(--txt-dim);font-size:13.5px;font-weight:600;font-family:inherit;
-    transition:.16s ease;white-space:nowrap;
+  .lang-switch button{
+    font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.04em;cursor:pointer;line-height:1.25;
+    padding:4px 9px;border-radius:999px;border:0;background:transparent;color:var(--muted);
+    transition:.15s ease;
   }
-  .pill:hover{background:var(--card-hover);color:var(--txt);border-color:#2c3a4f}
-  .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(91,140,255,.28)}
-  .pill .today{
-    font-size:10.5px;font-weight:800;padding:1.5px 6px;border-radius:99px;
-    background:rgba(255,255,255,.2);letter-spacing:.02em;
+  .lang-switch button:hover{color:var(--txt)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent-soft);color:#bcd2ff;box-shadow:inset 0 0 0 1px rgba(91,140,255,.35)}
+  .lang-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+  /* ---------- date control (month calendar) ---------- */
+  .datebar{display:flex;justify-content:center;margin:16px 0 2px}
+  .dt-nav{
+    display:inline-flex;align-items:center;gap:4px;padding:4px;max-width:100%;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 8px 22px rgba(0,0,0,.26);
   }
-  .pill[aria-pressed="false"] .today{background:var(--accent-soft);color:#9dc0ff}
+  .dt-arrow{
+    flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:transparent;border:1px solid transparent;color:var(--txt-dim);
+    transition:.15s ease;
+  }
+  .dt-arrow svg{width:15px;height:15px;display:block}
+  .dt-arrow:hover:not(:disabled){background:var(--card-hover);color:var(--txt);border-color:var(--line)}
+  .dt-arrow:disabled{opacity:.26;cursor:not-allowed}
+  .dt-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .dt-wrap{position:relative;min-width:0}
+  .dt-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;
+    font-family:inherit;font-size:14px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;
+    cursor:pointer;background:var(--accent-soft);border:1px solid rgba(91,140,255,.32);color:#d5e3ff;
+    transition:.15s ease;
+  }
+  .dt-btn:hover{background:rgba(91,140,255,.2);border-color:rgba(91,140,255,.5);color:#fff}
+  .dt-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .dt-btn .dt-ico{width:15px;height:15px;flex:none;opacity:.9}
+  .dt-btn .dt-caret{width:11px;height:11px;flex:none;opacity:.8;transition:transform .16s ease}
+  .dt-btn[aria-expanded="true"] .dt-caret{transform:rotate(180deg)}
+  .dt-label{font-variant-numeric:tabular-nums}
+  .dt-btn .d-short{display:none}
+  .dt-today{
+    flex:none;font-size:10px;font-weight:800;letter-spacing:.02em;padding:2px 6px;border-radius:99px;
+    background:rgba(255,255,255,.15);color:#e2ebff;
+  }
+  .dt-today[hidden]{display:none}
+
+  .dt-pop{
+    position:fixed;z-index:95;width:min(336px,calc(100vw - 16px));
+    background:linear-gradient(180deg,#182231,#121824);
+    border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 22px 52px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);
+    padding:12px 12px 10px;animation:dtPopIn .15s ease both;
+  }
+  @keyframes dtPopIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+  .dt-pop[hidden]{display:none}
+  .dt-head{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+  .dt-mnav{
+    flex:none;width:30px;height:30px;border-radius:9px;padding:0;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:transparent;border:1px solid var(--line);color:var(--txt-dim);transition:.15s ease;
+  }
+  .dt-mnav svg{width:12px;height:12px;display:block}
+  .dt-mnav:hover:not(:disabled){background:var(--card-hover);color:var(--txt)}
+  .dt-mnav:disabled{opacity:.24;cursor:not-allowed}
+  .dt-mnav:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .dt-month{flex:1;display:flex;align-items:baseline;justify-content:center;gap:7px;min-width:0}
+  .dt-month > span:first-child{font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .dt-mcount{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .dt-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:3px}
+  .dt-wd span{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:3px 0}
+  .dt-wd span.sun{color:#e2838f}
+  .dt-wd span.sat{color:#8ba9dd}
+  .dt-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .dt-day{
+    position:relative;height:38px;padding:0;border-radius:10px;border:1px solid transparent;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-family:inherit;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;
+    color:var(--muted);background:transparent;cursor:default;
+  }
+  .dt-day .num{line-height:1}
+  .dt-day .dot{display:block;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .dt-day.has-data{color:var(--txt-dim);background:rgba(255,255,255,.028);cursor:pointer}
+  .dt-day.has-data:hover{background:var(--card-hover);color:var(--txt);border-color:#2c3a4f}
+  .dt-day.is-today{box-shadow:inset 0 0 0 1.5px rgba(233,238,247,.38)}
+  .dt-day.is-sel{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(91,140,255,.34)}
+  .dt-day.is-sel .dot{background:#fff}
+  .dt-day.is-sel.is-today{box-shadow:0 0 0 2px rgba(245,196,81,.75),0 6px 16px rgba(91,140,255,.34)}
+  .dt-day:disabled{opacity:.26}
+  .dt-day.other{opacity:.19}
+  .dt-day:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .dt-legend{
+    display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:9px 2px 0;padding-top:8px;
+    border-top:1px solid var(--line-soft);font-size:10.5px;color:var(--muted);
+  }
+  .dt-legend .k{display:inline-flex;align-items:center;gap:5px}
+  .dt-legend .sw-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .dt-legend .sw-ring{width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(233,238,247,.45)}
+  .dt-legend .sw-sel{width:12px;height:12px;border-radius:4px;background:var(--accent)}
+
+  /* ---------- english translation notice ---------- */
+  .lang-notice{
+    max-width:760px;margin:12px auto 0;padding:8px 12px;border-radius:10px;
+    background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.24);color:#efd79b;
+    font-size:12.5px;line-height:1.5;
+  }
+  .lang-notice[hidden]{display:none}
+  @media (max-width:640px){
+    .dt-btn{font-size:13.5px;padding:8px 11px;gap:7px}
+    .dt-btn .dt-ico{display:none}
+  }
+  @media (max-width:560px){
+    .dt-btn .d-long{display:none}
+    .dt-btn .d-short{display:inline}
+    .brand .meta{display:none}
+  }
 
   /* ---------- cards ---------- */
   section.block{margin-top:26px}
@@ -393,15 +493,21 @@
 <header class="top">
   <div class="top-inner">
     <div class="brand">
-      <h1><span class="dot"></span>데일리 브리핑</h1>
-      <span class="meta" id="topMeta">불러오는 중…</span>
+      <h1><span class="dot"></span><span data-i18n="brand">데일리 브리핑</span></h1>
+      <div class="brand-right">
+        <div class="lang-switch" role="group" aria-label="언어" data-i18n-aria="lang.group">
+          <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <span class="meta" id="topMeta">불러오는 중…</span>
+      </div>
     </div>
     <nav class="nav" id="nav">
-      <a href="#sec-summary">요약</a>
-      <a href="#sec-kpi">지표</a>
-      <a href="#sec-trend">추이</a>
-      <a href="#sec-news">주요 뉴스</a>
-      <a href="#sec-reader">브리핑 전문</a>
+      <a href="#sec-summary" data-i18n="nav.summary">요약</a>
+      <a href="#sec-kpi" data-i18n="nav.kpi">지표</a>
+      <a href="#sec-trend" data-i18n="nav.trend">추이</a>
+      <a href="#sec-news" data-i18n="nav.news">주요 뉴스</a>
+      <a href="#sec-reader" data-i18n="nav.reader">브리핑 전문</a>
     </nav>
   </div>
 </header>
@@ -409,9 +515,26 @@
 <main class="wrap">
 
   <div class="datebar">
-    <span class="lbl">날짜</span>
-    <div class="dates" id="dates" role="group" aria-label="브리핑 날짜 선택"></div>
+    <div class="dt-nav" role="group" aria-label="브리핑 날짜 선택" data-i18n-aria="date.group">
+      <button type="button" class="dt-arrow" id="dtPrev" aria-label="이전 브리핑 날짜" data-i18n-aria="date.prev" disabled>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>
+      </button>
+      <div class="dt-wrap">
+        <button type="button" class="dt-btn" id="dtBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="dtPop" aria-label="브리핑 날짜 선택" data-i18n-aria="date.pick">
+          <svg class="dt-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3.2" width="12" height="10.8" rx="2" /><path d="M2 6.6h12M5.2 1.8v2.6M10.8 1.8v2.6" /></svg>
+          <span class="dt-label"><span class="d-long">—</span><span class="d-short">—</span></span>
+          <span class="dt-today" id="dtTodayChip" data-i18n="date.today" hidden>오늘</span>
+          <svg class="dt-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" /></svg>
+        </button>
+        <div class="dt-pop" id="dtPop" role="dialog" aria-label="브리핑 날짜 선택" data-i18n-aria="date.pick" hidden></div>
+      </div>
+      <button type="button" class="dt-arrow" id="dtNext" aria-label="다음 브리핑 날짜" data-i18n-aria="date.next" disabled>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" /></svg>
+      </button>
+    </div>
   </div>
+
+  <div class="lang-notice" id="langNotice" role="status" hidden>English translation is not available for this date yet — showing Korean original.</div>
 
   <div id="app">
     <div class="summary">
@@ -426,17 +549,17 @@
   </div>
 
   <section class="block" id="sec-summary" hidden>
-    <div class="sec-head"><h2>오늘의 요약</h2><span class="sub" id="sumSub"></span></div>
+    <div class="sec-head"><h2 data-i18n="sum.head">오늘의 요약</h2><span class="sub" id="sumSub"></span></div>
     <div class="summary" id="summaryCard"></div>
   </section>
 
   <section class="block" id="sec-kpi" hidden>
-    <div class="sec-head"><h2>핵심 지표</h2><span class="sub">등락률은 해당 브리핑 기준</span></div>
+    <div class="sec-head"><h2 data-i18n="kpi.head">핵심 지표</h2><span class="sub" data-i18n="kpi.sub">등락률은 해당 브리핑 기준</span></div>
     <div id="kpiBody"></div>
   </section>
 
   <section class="block" id="sec-trend" hidden>
-    <div class="sec-head"><h2>추이</h2><span class="sub" id="trendSub"></span></div>
+    <div class="sec-head"><h2 data-i18n="trend.head">추이</h2><span class="sub" id="trendSub"></span></div>
     <div class="panel">
       <div class="tabs" id="chartTabs" role="tablist" aria-label="추이 차트 항목"></div>
       <div class="chart-box"><canvas id="trendChart" aria-label="추이 차트" role="img"></canvas></div>
@@ -445,26 +568,26 @@
   </section>
 
   <section class="block" id="sec-news" hidden>
-    <div class="sec-head"><h2>주요 뉴스</h2><span class="sub" id="newsSub"></span></div>
+    <div class="sec-head"><h2 data-i18n="news.head">주요 뉴스</h2><span class="sub" id="newsSub"></span></div>
     <div id="newsBody"></div>
   </section>
 
   <section class="block" id="sec-reader" hidden>
-    <div class="sec-head"><h2>브리핑 전문</h2><span class="sub" id="readerSub"></span></div>
+    <div class="sec-head"><h2 data-i18n="reader.head">브리핑 전문</h2><span class="sub" id="readerSub"></span></div>
     <div class="reader" id="readerBody"></div>
   </section>
 
   <footer class="foot">
-    <span>데이터: Supabase · daily_briefings</span>
+    <span data-i18n="foot.data">데이터: Supabase · daily_briefings</span>
     <span id="footStamp"></span>
-    <span>1인용 개인 대시보드</span>
+    <span data-i18n="foot.personal">1인용 개인 대시보드</span>
   </footer>
 </main>
 
 <!-- iOS Safari 최초 1회 — 홈 화면에 추가(PWA) 안내 -->
 <div class="a2hs" id="iosA2HS" role="dialog" aria-modal="false" aria-labelledby="iosA2HSTitle" aria-describedby="iosA2HSDesc">
   <div class="a2hs-card">
-    <button type="button" class="a2hs-x" id="iosA2HSClose" aria-label="닫기">
+    <button type="button" class="a2hs-x" id="iosA2HSClose" aria-label="닫기" data-i18n-aria="a2hs.close">
       <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
         <path d="M2.5 2.5l9 9M11.5 2.5l-9 9" />
       </svg>
@@ -476,13 +599,12 @@
           <path d="M12 8.2v7M8.5 11.7h7" />
         </svg>
       </span>
-      <p class="a2hs-title" id="iosA2HSTitle">홈 화면에 추가해서 앱처럼 보기</p>
+      <p class="a2hs-title" id="iosA2HSTitle" data-i18n="a2hs.title">홈 화면에 추가해서 앱처럼 보기</p>
     </div>
     <p class="a2hs-desc" id="iosA2HSDesc">
-      하단 공유 버튼<svg class="a2hs-share" viewBox="0 0 16 20" width="13" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8v9.4" /><path d="M4.7 5.1L8 1.8l3.3 3.3" /><path d="M3.1 8.4h-.9c-.44 0-.8.36-.8.8v8.2c0 .44.36.8.8.8h11.6c.44 0 .8-.36.8-.8V9.2c0-.44-.36-.8-.8-.8h-.9" /></svg> → <b>“홈 화면에 추가”</b>를 누르면 주소창 없이 바로 열 수 있어요.
-    </p>
+      <span data-i18n="a2hs.d1">하단 공유 버튼</span><svg class="a2hs-share" viewBox="0 0 16 20" width="13" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8v9.4" /><path d="M4.7 5.1L8 1.8l3.3 3.3" /><path d="M3.1 8.4h-.9c-.44 0-.8.36-.8.8v8.2c0 .44.36.8.8.8h11.6c.44 0 .8-.36.8-.8V9.2c0-.44-.36-.8-.8-.8h-.9" /></svg><span data-i18n-html="a2hs.d2"> → <b>“홈 화면에 추가”</b>를 누르면 주소창 없이 바로 열 수 있어요.</span></p>
     <div class="a2hs-actions">
-      <button type="button" class="a2hs-never" id="iosA2HSNever">다시 보지 않기</button>
+      <button type="button" class="a2hs-never" id="iosA2HSNever" data-i18n="a2hs.never">다시 보지 않기</button>
     </div>
   </div>
 </div>
@@ -504,7 +626,11 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var state = { rows: [], byDate: {}, date: null, chart: null, tab: "index" };
+  var state = {
+    rows: [], dates: [], byDate: {}, date: null,
+    chart: null, tab: "index", imgToken: 0,
+    calMonth: null, calOpen: false
+  };
 
   // ── 분석(GA4) ──────────────────────────────────────────
   // gtag.js 가 차단·실패해도 화면 동작에는 영향이 없도록 감싼다.
@@ -514,13 +640,284 @@
     } catch (e) { /* 분석 실패는 무시 */ }
   }
 
+  // ── 다국어 (KO / EN) ────────────────────────────────────
+  var LANG_KEY = "db_lang";
+  var lang = "ko";
+
+  var DICT = {
+    ko: {
+      "title": "데일리 브리핑 · 경제·코인·금 대시보드",
+      "desc": "매일 쌓이는 경제·암호화폐·금 브리핑을 한 화면에서 보는 대시보드",
+      "brand": "데일리 브리핑",
+      "lang.group": "언어",
+      "nav.summary": "요약",
+      "nav.kpi": "지표",
+      "nav.trend": "추이",
+      "nav.news": "주요 뉴스",
+      "nav.reader": "브리핑 전문",
+      "date.group": "브리핑 날짜 선택",
+      "date.prev": "이전 브리핑 날짜",
+      "date.next": "다음 브리핑 날짜",
+      "date.pick": "브리핑 날짜 선택",
+      "date.today": "오늘",
+      "date.prevMonth": "이전 달",
+      "date.nextMonth": "다음 달",
+      "date.has": "브리핑 있음",
+      "date.sel": "선택",
+      "date.none": "브리핑 없음",
+      "date.count": "브리핑 {n}일",
+      "sum.head": "오늘의 요약",
+      "kpi.head": "핵심 지표",
+      "kpi.sub": "등락률은 해당 브리핑 기준",
+      "trend.head": "추이",
+      "news.head": "주요 뉴스",
+      "reader.head": "브리핑 전문",
+      "foot.data": "데이터: Supabase · daily_briefings",
+      "foot.personal": "1인용 개인 대시보드",
+      "foot.updated": "업데이트",
+      "load.error": "브리핑을 불러오지 못했습니다.",
+      "load.empty": "저장된 브리핑이 없습니다.",
+      "load.retry": "다시 시도",
+      "js.error": "화면을 그리는 중 오류가 발생했습니다: ",
+      "text.krwbasis": "원화 기준",
+      "text.krwbasis.title": "등락률은 원화(전일 대비) 기준입니다",
+      "text.btcbasis": "BTC 기준",
+      "text.offshore": "주말 역외",
+      "text.asof": "기준 시각",
+      "text.dxy": "달러지수(DXY)",
+      "kpi.g.us": "미국 증시",
+      "kpi.g.kr": "국내 증시",
+      "kpi.g.gold": "금",
+      "kpi.g.coin": "코인",
+      "kpi.g.fx": "환율 · 금리",
+      "kpi.g.sent": "시장 심리",
+      "kpi.nasdaq": "나스닥",
+      "kpi.sp500": "S&P 500",
+      "kpi.dow": "다우존스",
+      "kpi.kospi": "코스피",
+      "kpi.kosdaq": "코스닥",
+      "kpi.goldIntl": "국제 금 (USD/oz)",
+      "kpi.goldKrx": "KRX 금 (원/g)",
+      "kpi.btc": "비트코인 BTC",
+      "kpi.eth": "이더리움 ETH",
+      "kpi.xrp": "리플 XRP",
+      "kpi.sol": "솔라나 SOL",
+      "kpi.usdkrw": "원/달러",
+      "kpi.us10y": "미 10년물 금리",
+      "kpi.kimchi": "김치 프리미엄",
+      "kpi.usdt": "USDT (원)",
+      "kpi.fear": "공포·탐욕 지수 (0 극단적 공포 ~ 100 극단적 탐욕)",
+      "kpi.fear.extremeFear": "극단적 공포",
+      "kpi.fear.fear": "공포",
+      "kpi.fear.neutral": "중립",
+      "kpi.fear.greed": "탐욕",
+      "kpi.fear.extremeGreed": "극단적 탐욕",
+      "chart.tab.index": "지수",
+      "chart.tab.gold": "금",
+      "chart.tab.coin": "코인",
+      "chart.tab.fx": "환율·금리",
+      "chart.s.nasdaq": "나스닥",
+      "chart.s.sp500": "S&P 500",
+      "chart.s.dow": "다우",
+      "chart.s.kospi": "코스피",
+      "chart.s.kosdaq": "코스닥",
+      "chart.s.goldIntl": "국제 금 ($/oz)",
+      "chart.s.goldKrx": "KRX 금 (원/g)",
+      "chart.s.btc": "BTC",
+      "chart.s.eth": "ETH",
+      "chart.s.xrp": "XRP",
+      "chart.s.sol": "SOL",
+      "chart.s.usdkrw": "원/달러",
+      "chart.s.us10y": "미 10년물 금리(%)",
+      "chart.note.index": "가격대가 다른 지수를 견주기 위해 첫 표시일을 100으로 환산했습니다. 표시일이 쌓일수록 흐름이 길어집니다.",
+      "chart.note.gold": "왼쪽 축은 국제 금(달러/온스), 오른쪽 축은 KRX 금(원/그램)입니다.",
+      "chart.note.coin": "첫 표시일을 100으로 환산했습니다. 탭하면 각 코인의 실제 달러 시세가 툴팁에 표시됩니다.",
+      "chart.note.fx": "왼쪽 축은 원/달러 환율, 오른쪽 축은 미국 10년물 국채 금리(%)입니다.",
+      "chart.note.days": " (현재 데이터 {n}일 — 날짜가 쌓이면 선이 이어집니다.)",
+      "chart.none": "표시할 데이터가 없습니다.",
+      "chart.actual": "실제",
+      "trend.sub": "{n}일치 누적 · 날짜가 쌓일수록 길어집니다",
+      "news.count": "{n}건",
+      "news.emptyEarly": "주요 뉴스는 2026-11-22 브리핑부터 함께 제공됩니다.",
+      "news.empty": "이 날짜 브리핑에는 주요 뉴스가 포함되어 있지 않습니다.",
+      "news.read": "원문 보기 ↗",
+      "reader.empty": "이 날짜의 브리핑 본문이 없습니다.",
+      "img.section": "첨부 이미지",
+      "img.count": "{n}장",
+      "img.alt": "브리핑 첨부 이미지",
+      "lang.notice": "English translation is not available for this date yet — showing Korean original.",
+      "a2hs.title": "홈 화면에 추가해서 앱처럼 보기",
+      "a2hs.d1": "하단 공유 버튼",
+      "a2hs.d2": " → <b>“홈 화면에 추가”</b>를 누르면 주소창 없이 바로 열 수 있어요.",
+      "a2hs.never": "다시 보지 않기",
+      "a2hs.close": "닫기"
+    },
+    en: {
+      "title": "Daily Briefing · Markets, Crypto & Gold",
+      "desc": "A single dashboard for the daily markets, crypto and gold briefing",
+      "brand": "Daily Briefing",
+      "lang.group": "Language",
+      "nav.summary": "Summary",
+      "nav.kpi": "Indicators",
+      "nav.trend": "Trends",
+      "nav.news": "Top News",
+      "nav.reader": "Full Briefing",
+      "date.group": "Briefing date selection",
+      "date.prev": "Previous briefing date",
+      "date.next": "Next briefing date",
+      "date.pick": "Select briefing date",
+      "date.today": "Today",
+      "date.prevMonth": "Previous month",
+      "date.nextMonth": "Next month",
+      "date.has": "Has briefing",
+      "date.sel": "Selected",
+      "date.none": "No briefing",
+      "date.count": "{n} briefings",
+      "sum.head": "Summary",
+      "kpi.head": "Key Indicators",
+      "kpi.sub": "Changes are as of the selected briefing",
+      "trend.head": "Trends",
+      "news.head": "Top News",
+      "reader.head": "Full Briefing",
+      "foot.data": "Data: Supabase · daily_briefings",
+      "foot.personal": "Personal dashboard",
+      "foot.updated": "Updated",
+      "load.error": "Could not load the briefing.",
+      "load.empty": "No briefings have been saved yet.",
+      "load.retry": "Try again",
+      "js.error": "Something went wrong while rendering: ",
+      "text.krwbasis": "KRW basis",
+      "text.krwbasis.title": "Changes are based on the KRW price (vs. previous day)",
+      "text.btcbasis": "BTC basis",
+      "text.offshore": "Weekend offshore",
+      "text.asof": "As of",
+      "text.dxy": "Dollar Index (DXY)",
+      "kpi.g.us": "US Markets",
+      "kpi.g.kr": "Korean Markets",
+      "kpi.g.gold": "Gold",
+      "kpi.g.coin": "Crypto",
+      "kpi.g.fx": "FX & Rates",
+      "kpi.g.sent": "Market Sentiment",
+      "kpi.nasdaq": "NASDAQ",
+      "kpi.sp500": "S&P 500",
+      "kpi.dow": "Dow Jones",
+      "kpi.kospi": "KOSPI",
+      "kpi.kosdaq": "KOSDAQ",
+      "kpi.goldIntl": "Gold (USD/oz)",
+      "kpi.goldKrx": "KRX Gold (KRW/g)",
+      "kpi.btc": "Bitcoin (BTC)",
+      "kpi.eth": "Ethereum (ETH)",
+      "kpi.xrp": "XRP",
+      "kpi.sol": "Solana (SOL)",
+      "kpi.usdkrw": "USD/KRW",
+      "kpi.us10y": "US 10Y Yield",
+      "kpi.kimchi": "Kimchi Premium",
+      "kpi.usdt": "USDT (KRW)",
+      "kpi.fear": "Fear & Greed Index (0 extreme fear ~ 100 extreme greed)",
+      "kpi.fear.extremeFear": "Extreme fear",
+      "kpi.fear.fear": "Fear",
+      "kpi.fear.neutral": "Neutral",
+      "kpi.fear.greed": "Greed",
+      "kpi.fear.extremeGreed": "Extreme greed",
+      "chart.tab.index": "Indices",
+      "chart.tab.gold": "Gold",
+      "chart.tab.coin": "Crypto",
+      "chart.tab.fx": "FX & Rates",
+      "chart.s.nasdaq": "NASDAQ",
+      "chart.s.sp500": "S&P 500",
+      "chart.s.dow": "Dow",
+      "chart.s.kospi": "KOSPI",
+      "chart.s.kosdaq": "KOSDAQ",
+      "chart.s.goldIntl": "Gold ($/oz)",
+      "chart.s.goldKrx": "KRX Gold (KRW/g)",
+      "chart.s.btc": "BTC",
+      "chart.s.eth": "ETH",
+      "chart.s.xrp": "XRP",
+      "chart.s.sol": "SOL",
+      "chart.s.usdkrw": "USD/KRW",
+      "chart.s.us10y": "US 10Y Yield (%)",
+      "chart.note.index": "Indices are rebased to 100 on the first date so different price levels can be compared. The line grows as dates accumulate.",
+      "chart.note.gold": "Left axis: gold in USD/oz. Right axis: KRX gold in KRW/g.",
+      "chart.note.coin": "Rebased to 100 on the first date. Tap a point to see each coin's actual USD price in the tooltip.",
+      "chart.note.fx": "Left axis: USD/KRW. Right axis: US 10-year Treasury yield (%).",
+      "chart.note.days": " (currently {n} day(s) — the line fills in as dates accumulate.)",
+      "chart.none": "No data to display.",
+      "chart.actual": "actual",
+      "trend.sub": "{n} days of data · grows as dates accumulate",
+      "news.count": "{n} item(s)",
+      "news.emptyEarly": "News is included from the 2026-11-22 briefing onward.",
+      "news.empty": "This briefing does not include news items.",
+      "news.read": "Read original ↗",
+      "reader.empty": "No briefing text for this date.",
+      "img.section": "Attached Images",
+      "img.count": "{n} image(s)",
+      "img.alt": "Briefing image",
+      "lang.notice": "English translation is not available for this date yet — showing Korean original.",
+      "a2hs.title": "Add to Home Screen to use it like an app",
+      "a2hs.d1": "Tap the Share button",
+      "a2hs.d2": " → <b>“Add to Home Screen”</b> to open it without the address bar.",
+      "a2hs.never": "Don't show again",
+      "a2hs.close": "Close"
+    }
+  };
+
+  function t(key, vars) {
+    var s = (DICT[lang] && DICT[lang][key] != null) ? DICT[lang][key]
+          : (DICT.ko[key] != null ? DICT.ko[key] : key);
+    if (vars) {
+      s = String(s).replace(/\{(\w+)\}/g, function (m, n) {
+        return (vars[n] != null) ? vars[n] : m;
+      });
+    }
+    return s;
+  }
+
+  function detectLang() {
+    try {
+      var q = new URLSearchParams(window.location.search).get("lang");
+      if (q && /^(ko|en)$/i.test(q)) return q.toLowerCase();
+    } catch (e) { /* URLSearchParams 미지원 무시 */ }
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved === "ko" || saved === "en") return saved;
+    } catch (e) { /* 저장소 차단 시 무시 */ }
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "ko";
+    return /^ko\b/i.test(nav) ? "ko" : "en";
+  }
+
+  function applyStaticText() {
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t("desc"));
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    $$("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    $$("[data-i18n-title]").forEach(function (el) { el.setAttribute("title", t(el.getAttribute("data-i18n-title"))); });
+    $$(".lang-switch button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+
+  function setLang(next, opts) {
+    next = next === "en" ? "en" : "ko";
+    var changed = next !== lang;
+    lang = next;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* 저장 불가해도 전환은 계속 */ }
+    applyStaticText();
+    if (state.date) renderDateBar();
+    if (state.rows.length) render();
+    if (state.calOpen) { renderCalendar(); positionCal(); }
+    if (opts && opts.track && changed) track("language_select", { language: lang });
+  }
+
   // ── 유틸 ────────────────────────────────────────────────
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function num(v) { return isNum(v) ? v : (v !== null && v !== undefined && v !== "" && isFinite(Number(v)) ? Number(v) : null); }
 
   function fmt(v, dec) {
     if (v === null || v === undefined || v === "" || !isFinite(v)) return "—";
-    return Number(v).toLocaleString("ko-KR", {
+    return Number(v).toLocaleString(lang === "en" ? "en-US" : "ko-KR", {
       minimumFractionDigits: dec, maximumFractionDigits: dec
     });
   }
@@ -552,13 +949,45 @@
     }
   }
 
-  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+  var WD = {
+    ko: ["일", "월", "화", "수", "목", "금", "토"],
+    en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+  };
+  var MONTHS_EN = ["January", "February", "March", "April", "May", "June",
+                   "July", "August", "September", "October", "November", "December"];
+
   function parseDate(s) { var p = String(s).split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+
+  // 2026-12-01 → "12월 1일 (화)" / "Dec 1 (Tue)"
   function dateLabel(s) {
     var d = parseDate(s);
-    return (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일 (" + WD[d.getUTCDay()] + ")";
+    if (lang === "en") {
+      return MONTHS_EN[d.getUTCMonth()].slice(0, 3) + " " + d.getUTCDate() +
+        " (" + WD.en[d.getUTCDay()] + ")";
+    }
+    return (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일 (" + WD.ko[d.getUTCDay()] + ")";
   }
+
+  // 2026-12-01 → "2026년 12월 1일 (화)" / "Dec 1, 2026 (Tue)"
+  function dateLabelLong(s) {
+    var d = parseDate(s);
+    if (lang === "en") {
+      return MONTHS_EN[d.getUTCMonth()].slice(0, 3) + " " + d.getUTCDate() + ", " + d.getUTCFullYear() +
+        " (" + WD.en[d.getUTCDay()] + ")";
+    }
+    return d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() +
+      "일 (" + WD.ko[d.getUTCDay()] + ")";
+  }
+
+  function monthLabel(y, m) {
+    return lang === "en" ? MONTHS_EN[m] + " " + y : y + "년 " + (m + 1) + "월";
+  }
+
   function shortDate(s) { var p = String(s).split("-"); return p[1] + "/" + p[2]; }
+
+  function ymd(y, m, d) {
+    return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
 
   function esc(s) {
     return String(s === null || s === undefined ? "" : s)
@@ -573,6 +1002,21 @@
     return d;
   }
 
+  // details.en 이 실제로 쓸 내용을 담고 있는지
+  function enOf(row) {
+    var d = detailsOf(row);
+    var en = d ? d.en : null;
+    if (typeof en === "string") { try { en = JSON.parse(en); } catch (e) { return null; } }
+    if (!en || typeof en !== "object" || Array.isArray(en)) return null;
+    var has = false;
+    ["title", "summary", "market_note", "markdown"].forEach(function (k) {
+      if (typeof en[k] === "string" && en[k].trim()) has = true;
+    });
+    if (!has && Array.isArray(en.news) && en.news.length) has = true;
+    if (!has && Array.isArray(en.key_events) && en.key_events.length) has = true;
+    return has ? en : null;
+  }
+
   function safeUrl(u) {
     if (!u) return null;
     var s = String(u).trim();
@@ -582,6 +1026,7 @@
   // ── 데이터 ──────────────────────────────────────────────
   function loadData() {
     var app = $("#app");
+    app.style.display = "";
     app.innerHTML =
       '<div class="summary">' +
       '<div class="skeleton sk-line" style="width:60%"></div>' +
@@ -590,6 +1035,8 @@
       '<div class="kpi-grid" style="margin-top:16px">' +
       '<div class="skeleton sk-kpi"></div><div class="skeleton sk-kpi"></div>' +
       '<div class="skeleton sk-kpi"></div><div class="skeleton sk-kpi"></div></div>';
+    var notice = $("#langNotice");
+    if (notice) notice.hidden = true;
 
     var url = SUPABASE_URL + "/rest/v1/daily_briefings?select=*&order=briefing_date.desc";
     fetch(url, { headers: HEADERS, cache: "no-store" })
@@ -598,56 +1045,246 @@
         return r.json();
       })
       .then(function (rows) {
-        if (!Array.isArray(rows) || !rows.length) throw new Error("저장된 브리핑이 없습니다.");
+        if (!Array.isArray(rows) || !rows.length) throw new Error(t("load.empty"));
         state.rows = rows.slice().sort(function (a, b) {
           return String(b.briefing_date).localeCompare(String(a.briefing_date));
         });
+        state.dates = state.rows.map(function (r) { return String(r.briefing_date); }).sort();
         state.byDate = {};
         state.rows.forEach(function (r) { state.byDate[r.briefing_date] = r; });
 
         // 기본 선택: 오늘(KST)이 DB에 있으면 오늘, 없으면 최신 날짜
-        var t = todayKST();
-        state.date = state.byDate[t] ? t : state.rows[0].briefing_date;
+        var tk = todayKST();
+        state.date = state.byDate[tk] ? tk : state.rows[0].briefing_date;
 
         app.style.display = "none";
-        renderDates();
+        closeCal(false);
+        renderDateBar();
         render();
       })
       .catch(function (err) {
         app.style.display = "";
         app.innerHTML =
-          '<div class="error-box"><strong>브리핑을 불러오지 못했습니다.</strong><br>' +
+          '<div class="error-box"><strong>' + esc(t("load.error")) + '</strong><br>' +
           esc(err && err.message ? err.message : err) +
-          '<br><button id="retry">다시 시도</button></div>';
+          '<br><button id="retry">' + esc(t("load.retry")) + '</button></div>';
         var b = $("#retry");
         if (b) b.addEventListener("click", loadData);
       });
   }
 
-  // ── 날짜 선택 (DB에 실제로 있는 날짜만) ──────────────────
-  function renderDates() {
-    var box = $("#dates");
-    box.innerHTML = "";
-    var t = todayKST();
-    state.rows.forEach(function (r) {
-      var d = r.briefing_date;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill";
-      btn.setAttribute("aria-pressed", d === state.date ? "true" : "false");
-      btn.dataset.date = d;
-      btn.innerHTML = dateLabel(d) + (d === t ? '<span class="today">오늘</span>' : "");
-      btn.addEventListener("click", function () {
-        if (state.date === d) return;
-        track("briefing_date_select", { briefing_date: d });
-        state.date = d;
-        $$(".pill", box).forEach(function (p) {
-          p.setAttribute("aria-pressed", p.dataset.date === d ? "true" : "false");
-        });
-        render();
+  // ── 날짜 컨트롤 (이전/다음 · 월간 달력) ──────────────────
+  var CHEV_L = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>';
+  var CHEV_R = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>';
+
+  function monthIndex(y, m) { return y * 12 + m; }
+
+  function monthBounds() {
+    if (!state.dates.length) return { min: 0, max: 0, n: 0 };
+    var a = state.dates[0].split("-"), b = state.dates[state.dates.length - 1].split("-");
+    return {
+      min: monthIndex(+a[0], +a[1] - 1),
+      max: monthIndex(+b[0], +b[1] - 1),
+      n: state.dates.length
+    };
+  }
+
+  function renderDateBar() {
+    if (!state.date) return;
+    var i = state.dates.indexOf(state.date);
+    var prev = $("#dtPrev"), next = $("#dtNext");
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = i < 0 || i >= state.dates.length - 1;
+
+    var btn = $("#dtBtn");
+    if (btn) {
+      var lg = $(".d-long", btn), sh = $(".d-short", btn);
+      if (lg) lg.textContent = dateLabelLong(state.date);
+      if (sh) sh.textContent = dateLabel(state.date);
+      btn.setAttribute("aria-label", t("date.pick") + ": " + dateLabelLong(state.date));
+    }
+    var chip = $("#dtTodayChip");
+    if (chip) chip.hidden = state.date !== todayKST();
+  }
+
+  function selectDate(d, opts) {
+    opts = opts || {};
+    if (!state.byDate[d]) return;
+    if (state.date !== d) {
+      track("briefing_date_select", { briefing_date: d });
+      state.date = d;
+      renderDateBar();
+      render();
+    }
+    if (opts.refocus) closeCal(true);
+  }
+
+  function stepDate(delta) {
+    var i = state.dates.indexOf(state.date);
+    if (i < 0) return;
+    var j = i + delta;
+    if (j < 0 || j >= state.dates.length) return;
+    selectDate(state.dates[j]);
+  }
+
+  function openCal() {
+    if (!state.date) return;
+    var d = parseDate(state.date);
+    state.calMonth = { y: d.getUTCFullYear(), m: d.getUTCMonth() };
+    renderCalendar();
+    var pop = $("#dtPop"), btn = $("#dtBtn");
+    if (!pop || !btn) return;
+    pop.hidden = false;
+    state.calOpen = true;
+    btn.setAttribute("aria-expanded", "true");
+    positionCal();
+    var focusCell = $(".dt-day.is-sel", pop) || $(".dt-day.has-data", pop);
+    if (focusCell) { try { focusCell.focus({ preventScroll: true }); } catch (e) { focusCell.focus(); } }
+  }
+
+  function closeCal(refocus) {
+    var pop = $("#dtPop");
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    state.calOpen = false;
+    var btn = $("#dtBtn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (refocus && btn) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
+  }
+
+  // 화면(모바일 포함) 밖으로 나가지 않도록 위치를 계산한다.
+  function positionCal() {
+    var pop = $("#dtPop"), btn = $("#dtBtn");
+    if (!pop || pop.hidden || !btn) return;
+    var r = btn.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var m = 8;
+    var left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(m, Math.min(left, vw - pw - m));
+    var top = r.bottom + 8;
+    if (top + ph > vh - m) {
+      var above = r.top - ph - 8;
+      top = above >= m ? above : Math.max(m, vh - ph - m);
+    }
+    pop.style.left = Math.round(left) + "px";
+    pop.style.top = Math.round(top) + "px";
+  }
+
+  function shiftMonth(delta) {
+    if (!state.calMonth) return;
+    var b = monthBounds();
+    var mi = monthIndex(state.calMonth.y, state.calMonth.m) + delta;
+    if (mi < b.min || mi > b.max) return;
+    state.calMonth = { y: Math.floor(mi / 12), m: ((mi % 12) + 12) % 12 };
+    renderCalendar();
+    positionCal();
+    var first = $(".dt-day.has-data", $("#dtPop"));
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) { /* 포커스 실패 무시 */ } }
+  }
+
+  function renderCalendar() {
+    var pop = $("#dtPop");
+    if (!pop || !state.calMonth) return;
+    var y = state.calMonth.y, m = state.calMonth.m;
+    var b = monthBounds();
+    var thisMI = monthIndex(y, m);
+    var firstWd = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    var dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var total = Math.ceil((firstWd + dim) / 7) * 7;
+    var tk = todayKST();
+    var wd = WD[lang];
+
+    var html = '<div class="dt-head">' +
+      '<button type="button" class="dt-mnav" id="dtMonthPrev" aria-label="' + esc(t("date.prevMonth")) + '"' +
+      (thisMI <= b.min ? " disabled" : "") + ">" + CHEV_L + "</button>" +
+      '<div class="dt-month"><span>' + esc(monthLabel(y, m)) + "</span>" +
+      '<span class="dt-mcount">' + esc(t("date.count", { n: b.n })) + "</span></div>" +
+      '<button type="button" class="dt-mnav" id="dtMonthNext" aria-label="' + esc(t("date.nextMonth")) + '"' +
+      (thisMI >= b.max ? " disabled" : "") + ">" + CHEV_R + "</button>" +
+      "</div>";
+
+    html += '<div class="dt-wd" aria-hidden="true">' + wd.map(function (w, i) {
+      return '<span class="' + (i === 0 ? "sun" : i === 6 ? "sat" : "") + '">' + esc(w) + "</span>";
+    }).join("") + "</div>";
+
+    html += '<div class="dt-grid" role="grid">';
+    for (var i = 0; i < total; i++) {
+      var dt = new Date(Date.UTC(y, m, 1 - firstWd + i));
+      var cy = dt.getUTCFullYear(), cm = dt.getUTCMonth(), cd = dt.getUTCDate();
+      var key = ymd(cy, cm, cd);
+      var inMonth = cm === m;
+      var hasData = inMonth && !!state.byDate[key];
+      var isSel = key === state.date;
+      var isToday = key === tk;
+      var cls = "dt-day";
+      if (!inMonth) cls += " other";
+      if (hasData) cls += " has-data";
+      if (isToday) cls += " is-today";
+      if (isSel) cls += " is-sel";
+      var aria = dateLabelLong(key) +
+        (hasData ? "" : " — " + t("date.none")) +
+        (isToday ? " · " + t("date.today") : "");
+      html += '<button type="button" class="' + cls + '" data-date="' + key + '"' +
+        ' tabindex="' + (isSel ? 0 : -1) + '"' +
+        ' aria-label="' + esc(aria) + '"' +
+        (isSel ? ' aria-current="date"' : "") +
+        (hasData ? "" : " disabled") + ">" +
+        '<span class="num">' + cd + "</span>" +
+        (hasData ? '<span class="dot"></span>' : "") +
+        "</button>";
+    }
+    html += "</div>";
+
+    html += '<div class="dt-legend">' +
+      '<span class="k"><span class="sw-dot"></span>' + esc(t("date.has")) + "</span>" +
+      '<span class="k"><span class="sw-ring"></span>' + esc(t("date.today")) + "</span>" +
+      '<span class="k"><span class="sw-sel"></span>' + esc(t("date.sel")) + "</span>" +
+      "</div>";
+
+    pop.innerHTML = html;
+
+    var mp = $("#dtMonthPrev", pop), mn = $("#dtMonthNext", pop);
+    if (mp) mp.addEventListener("click", function () { shiftMonth(-1); });
+    if (mn) mn.addEventListener("click", function () { shiftMonth(1); });
+    $$(".dt-day", pop).forEach(function (cell) {
+      if (cell.disabled) return;
+      cell.addEventListener("click", function () {
+        selectDate(cell.getAttribute("data-date"), { refocus: true });
       });
-      box.appendChild(btn);
     });
+  }
+
+  function onCalKeydown(e) {
+    var pop = $("#dtPop");
+    if (!pop || pop.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closeCal(true); return; }
+    if (e.key === "PageUp" || e.key === "PageDown") { e.preventDefault(); shiftMonth(e.key === "PageUp" ? -1 : 1); return; }
+
+    var cur = document.activeElement;
+    if (!cur || !cur.classList || !cur.classList.contains("dt-day")) return;
+    var cells = $$(".dt-day", pop);
+    var idx = cells.indexOf(cur);
+    if (idx < 0) return;
+
+    if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      var list = cells.filter(function (c) { return !c.disabled && c.classList.contains("has-data"); });
+      var target = e.key === "Home" ? list[0] : list[list.length - 1];
+      if (target) { try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); } }
+      return;
+    }
+    var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    var j = idx + step;
+    while (j >= 0 && j < cells.length) {
+      if (!cells[j].disabled && cells[j].classList.contains("has-data")) {
+        try { cells[j].focus({ preventScroll: true }); } catch (err) { cells[j].focus(); }
+        return;
+      }
+      j += step;
+    }
   }
 
   // ── 렌더 ────────────────────────────────────────────────
@@ -656,12 +1293,19 @@
     if (!row) return;
     var d = detailsOf(row);
 
-    $("#topMeta").textContent = dateLabel(state.date) + (state.date === todayKST() ? " · 오늘" : "");
-    document.title = dateLabel(state.date) + " · 데일리 브리핑";
+    $("#topMeta").textContent = dateLabelLong(state.date) + (state.date === todayKST() ? " · " + t("date.today") : "");
+    document.title = dateLabelLong(state.date) + " · " + t("brand");
 
     ["sec-summary", "sec-kpi", "sec-trend", "sec-news", "sec-reader"].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.hidden = false;
     });
+
+    var notice = $("#langNotice");
+    if (notice) {
+      var showNotice = lang === "en" && !enOf(row);
+      notice.hidden = !showNotice;
+      if (showNotice) notice.textContent = t("lang.notice");
+    }
 
     renderSummary(row, d);
     renderKPI(row, d);
@@ -672,29 +1316,37 @@
     renderImages(row, state.imgToken);
     var cnt = state.rows.length;
     var sub = document.getElementById("trendSub");
-    if (sub) sub.textContent = cnt + "일치 누적 · 날짜가 쌓일수록 길어집니다";
-    $("#footStamp").textContent = "업데이트 " + (row.updated_at ? new Date(row.updated_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }) : "—");
+    if (sub) sub.textContent = t("trend.sub", { n: cnt });
+    $("#footStamp").textContent = t("foot.updated") + " " +
+      (row.updated_at ? new Date(row.updated_at).toLocaleString(lang === "en" ? "en-US" : "ko-KR", { timeZone: "Asia/Seoul" }) : "—");
   }
 
   function renderSummary(row, d) {
+    var en = lang === "en" ? enOf(row) : null;
     var html = "";
-    if (row.title) {
+    var title = (en && en.title) ? en.title : row.title;
+    if (title) {
       // 상단 브랜드와 겹치는 "[데일리 브리핑]" 꼬리표만 제거
-      var title = String(row.title).replace(/^\s*\[?\s*데일리\s*브리핑\s*\]?\s*/, "").trim() || String(row.title);
-      html += '<p class="headline">' + esc(title) + "</p>";
+      var clean = String(title).replace(/^\s*\[?\s*데일리\s*브리핑\s*\]?\s*/, "").trim() || String(title);
+      html += '<p class="headline">' + esc(clean) + "</p>";
     }
-    if (row.summary) html += '<p class="summary-text">' + esc(row.summary) + "</p>";
+    var sum = (en && en.summary) ? en.summary : row.summary;
+    if (sum) html += '<p class="summary-text">' + esc(sum) + "</p>";
 
     var chips = [];
-    if (d.as_of_kst) chips.push('<span class="chip">기준 시각 <b>' + esc(d.as_of_kst) + "</b></span>");
-    if (Array.isArray(d.key_events)) {
-      d.key_events.forEach(function (e) { chips.push('<span class="chip">' + esc(e) + "</span>"); });
+    if (d.as_of_kst) chips.push('<span class="chip">' + esc(t("text.asof")) + " <b>" + esc(d.as_of_kst) + "</b></span>");
+    var events = (en && Array.isArray(en.key_events)) ? en.key_events
+      : (Array.isArray(d.key_events) ? d.key_events : null);
+    if (events) {
+      events.forEach(function (e) { chips.push('<span class="chip">' + esc(e) + "</span>"); });
     }
-    if (d.dxy !== undefined) chips.push('<span class="chip">달러지수(DXY) <b>' + fmt(num(d.dxy), 2) + "</b></span>");
+    if (d.dxy !== undefined) chips.push('<span class="chip">' + esc(t("text.dxy")) + " <b>" + fmt(num(d.dxy), 2) + "</b></span>");
     if (d.wti_usd !== undefined) chips.push('<span class="chip">WTI <b>$' + fmt(num(d.wti_usd), 2) + "</b></span>");
     if (d.vix !== undefined) chips.push('<span class="chip">VIX <b>' + fmt(num(d.vix), 2) + "</b></span>");
     if (chips.length) html += '<div class="chips">' + chips.join("") + "</div>";
-    if (d.kr_market_note) html += '<div class="note">' + esc(d.kr_market_note) + "</div>";
+
+    var note = (en && en.market_note) ? en.market_note : d.kr_market_note;
+    if (note) html += '<div class="note">' + esc(note) + "</div>";
 
     $("#summaryCard").innerHTML = html;
     $("#sumSub").textContent = dateLabel(state.date);
@@ -702,46 +1354,52 @@
 
   var GROUPS = [
     {
-      title: "미국 증시", ico: "🇺🇸",
+      titleKey: "kpi.g.us", ico: "🇺🇸",
       items: [
-        { k: "us_nasdaq", label: "나스닥", ck: "us_nasdaq_chg", dec: 2 },
-        { k: "us_sp500", label: "S&P 500", ck: "us_sp500_chg", dec: 2 },
-        { k: "us_dow", label: "다우존스", ck: "us_dow_chg", dec: 2 }
+        { k: "us_nasdaq", lk: "kpi.nasdaq", ck: "us_nasdaq_chg", dec: 2 },
+        { k: "us_sp500", lk: "kpi.sp500", ck: "us_sp500_chg", dec: 2 },
+        { k: "us_dow", lk: "kpi.dow", ck: "us_dow_chg", dec: 2 }
       ]
     },
     {
-      title: "국내 증시", ico: "🇰🇷",
+      titleKey: "kpi.g.kr", ico: "🇰🇷",
       items: [
-        { k: "kr_kospi", label: "코스피", ck: "kr_kospi_chg", dec: 2 },
-        { k: "kr_kosdaq", label: "코스닥", ck: "kr_kosdaq_chg", dec: 2 }
+        { k: "kr_kospi", lk: "kpi.kospi", ck: "kr_kospi_chg", dec: 2 },
+        { k: "kr_kosdaq", lk: "kpi.kosdaq", ck: "kr_kosdaq_chg", dec: 2 }
       ]
     },
     {
-      title: "금", ico: "🪙",
+      titleKey: "kpi.g.gold", ico: "🪙",
       items: [
-        { k: "gold_intl_usd", label: "국제 금 (USD/oz)", ck: "gold_intl_chg", dec: 2, pre: "$" },
-        { k: "gold_krx_krw", label: "KRX 금 (원/g)", ck: "gold_krx_chg", dec: 0, suf: "원" }
+        { k: "gold_intl_usd", lk: "kpi.goldIntl", ck: "gold_intl_chg", dec: 2, pre: "$" },
+        { k: "gold_krx_krw", lk: "kpi.goldKrx", ck: "gold_krx_chg", dec: 0, suf: "krw" }
       ]
     },
     {
-      title: "코인", ico: "₿",
+      titleKey: "kpi.g.coin", ico: "₿",
       items: [
-        { k: "btc_usd", label: "비트코인 BTC", ck: "btc_chg", dec: 0, pre: "$", krw: "btc_krw" },
-        { k: "eth_usd", label: "이더리움 ETH", ck: "eth_chg", dec: 2, pre: "$", krw: "eth_krw" },
-        { k: "xrp_usd", label: "리플 XRP", ck: "xrp_chg", dec: 4, pre: "$", krw: "xrp_krw" },
-        { k: "sol_usd", label: "솔라나 SOL", ck: "sol_chg", dec: 2, pre: "$", krw: "sol_krw" }
+        { k: "btc_usd", lk: "kpi.btc", ck: "btc_chg", dec: 0, pre: "$", krw: "btc_krw" },
+        { k: "eth_usd", lk: "kpi.eth", ck: "eth_chg", dec: 2, pre: "$", krw: "eth_krw" },
+        { k: "xrp_usd", lk: "kpi.xrp", ck: "xrp_chg", dec: 4, pre: "$", krw: "xrp_krw" },
+        { k: "sol_usd", lk: "kpi.sol", ck: "sol_chg", dec: 2, pre: "$", krw: "sol_krw" }
       ]
     },
     {
-      title: "환율 · 금리", ico: "💱",
+      titleKey: "kpi.g.fx", ico: "💱",
       items: [
-        { k: "usd_krw", label: "원/달러", dec: 2, suf: "원" },
-        { k: "us_10y_yield", label: "미 10년물 금리", dec: 2, suf: "%" },
-        { k: "kimchi_premium", label: "김치 프리미엄", dec: 2, suf: "%" },
-        { k: "usdt_krw", label: "USDT (원)", dec: 2, suf: "원" }
+        { k: "usd_krw", lk: "kpi.usdkrw", dec: 2, suf: "krw" },
+        { k: "us_10y_yield", lk: "kpi.us10y", dec: 2, suf: "pct" },
+        { k: "kimchi_premium", lk: "kpi.kimchi", dec: 2, suf: "pct" },
+        { k: "usdt_krw", lk: "kpi.usdt", dec: 2, suf: "krw" }
       ]
     }
   ];
+
+  function unitSuffix(kind) {
+    if (kind === "krw") return lang === "en" ? " KRW" : "원";
+    if (kind === "pct") return "%";
+    return kind || "";
+  }
 
   function renderKPI(row, d) {
     var out = "";
@@ -759,52 +1417,52 @@
           valTxt = "₩" + fmt(kr, 0);
           valCls = " krw";
           basisTag = true;
-          sub = v !== null ? "달러 $" + fmt(v, it.dec) : "";
+          sub = v !== null ? (lang === "en" ? "USD $" : "달러 $") + fmt(v, it.dec) : "";
         } else {
-          valTxt = (it.pre || "") + fmt(v, it.dec) + (it.suf || "");
+          valTxt = (it.pre || "") + fmt(v, it.dec) + (it.suf ? unitSuffix(it.suf) : "");
         }
         if (it.k === "gold_krx_krw" && d.gold_etf) {
           var ge = d.gold_etf;
           var parts = [];
-          if (num(ge.ace_krx) !== null) parts.push("ACE " + fmt(num(ge.ace_krx), 0) + "원(" + (num(ge.ace_chg) > 0 ? "+" : "") + fmt(num(ge.ace_chg), 2) + "%)");
-          if (num(ge.tiger_krx) !== null) parts.push("TIGER " + fmt(num(ge.tiger_krx), 0) + "원(" + (num(ge.tiger_chg) > 0 ? "+" : "") + fmt(num(ge.tiger_chg), 2) + "%)");
+          if (num(ge.ace_krx) !== null) parts.push("ACE " + fmt(num(ge.ace_krx), 0) + unitSuffix("krw") + " (" + (num(ge.ace_chg) > 0 ? "+" : "") + fmt(num(ge.ace_chg), 2) + "%)");
+          if (num(ge.tiger_krx) !== null) parts.push("TIGER " + fmt(num(ge.tiger_krx), 0) + unitSuffix("krw") + " (" + (num(ge.tiger_chg) > 0 ? "+" : "") + fmt(num(ge.tiger_chg), 2) + "%)");
           if (parts.length) sub = parts.join(" · ");
         }
         if (it.k === "usd_krw" && d.usd_krw_offshore_weekend !== undefined) {
-          sub = "주말 역외 " + fmt(num(d.usd_krw_offshore_weekend), 2) + "원";
+          sub = t("text.offshore") + " " + fmt(num(d.usd_krw_offshore_weekend), 2) + unitSuffix("krw");
         }
         if (it.k === "usdt_krw" && num(row.usdt_usd) !== null) {
           sub = "USDT/USD $" + fmt(num(row.usdt_usd), 4);
         }
         if (it.k === "kimchi_premium" && num(row.btc_krw) !== null && num(row.btc_usd) !== null) {
-          sub = "BTC 기준";
+          sub = t("text.btcbasis");
         }
 
         cards +=
           '<div class="kpi">' +
-          '<div class="k-label" title="' + esc(it.label) + '">' + esc(it.label) + "</div>" +
+          '<div class="k-label" title="' + esc(t(it.lk)) + '">' + esc(t(it.lk)) + "</div>" +
           '<div class="k-value' + valCls + '">' + esc(valTxt) + "</div>" +
           (it.ck !== undefined ? badge(row[it.ck]) : "") +
-          (basisTag ? '<span class="basis-tag" title="등락률은 원화(전일 대비) 기준입니다">원화 기준</span>' : "") +
+          (basisTag ? '<span class="basis-tag" title="' + esc(t("text.krwbasis.title")) + '">' + esc(t("text.krwbasis")) + "</span>" : "") +
           (sub ? '<div class="k-sub">' + esc(sub) + "</div>" : "") +
           "</div>";
       });
       if (!cards) return;
       out += '<div class="kpi-group"><div class="kpi-group-head"><span class="ico">' + g.ico + "</span>" +
-        esc(g.title) + "</div><div class=\"kpi-grid\">" + cards + "</div></div>";
+        esc(t(g.titleKey)) + '</div><div class="kpi-grid">' + cards + "</div></div>";
     });
 
     // 공포·탐욕 지수
     var fg = num(row.fear_greed_index);
     if (fg !== null) {
-      var label = fg <= 24 ? "극단적 공포" : fg <= 44 ? "공포" : fg <= 55 ? "중립" : fg <= 75 ? "탐욕" : "극단적 탐욕";
+      var label = fg <= 24 ? t("kpi.fear.extremeFear") : fg <= 44 ? t("kpi.fear.fear") : fg <= 55 ? t("kpi.fear.neutral") : fg <= 75 ? t("kpi.fear.greed") : t("kpi.fear.extremeGreed");
       var col = fg <= 24 ? "#4a8cff" : fg <= 44 ? "#5fb3d4" : fg <= 55 ? "#9fb0c6" : fg <= 75 ? "#f5b73d" : "#ef4444";
       var pct = Math.max(0, Math.min(100, fg));
-      out += '<div class="kpi-group"><div class="kpi-group-head"><span class="ico">😱</span>시장 심리</div>' +
+      out += '<div class="kpi-group"><div class="kpi-group-head"><span class="ico">😱</span>' + esc(t("kpi.g.sent")) + "</div>" +
         '<div class="kpi-grid"><div class="kpi fear">' +
         '<div><div class="fg-num" style="color:' + col + '">' + fmt(fg, 0) + "</div>" +
-        '<div class="fg-label" style="color:' + col + '">' + label + "</div></div>" +
-        '<div class="fg-body"><div class="k-label">공포·탐욕 지수 (0 극단적 공포 ~ 100 극단적 탐욕)</div>' +
+        '<div class="fg-label" style="color:' + col + '">' + esc(label) + "</div></div>" +
+        '<div class="fg-body"><div class="k-label">' + esc(t("kpi.fear")) + "</div>" +
         '<div class="fg-track"><span class="fg-marker" style="left:calc(' + pct + '% - 1.5px)"></span></div>' +
         '<div class="fg-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>' +
         "</div></div></div>";
@@ -816,43 +1474,39 @@
   // ── 추이 차트 ───────────────────────────────────────────
   var TABS = [
     {
-      id: "index", label: "지수",
+      id: "index", lk: "chart.tab.index", noteKey: "chart.note.index",
       series: [
-        { k: "us_nasdaq", label: "나스닥", c: "#5b8cff" },
-        { k: "us_sp500", label: "S&P 500", c: "#8f7bff" },
-        { k: "us_dow", label: "다우", c: "#4fc3d9" },
-        { k: "kr_kospi", label: "코스피", c: "#ff9e64" },
-        { k: "kr_kosdaq", label: "코스닥", c: "#f5c451" }
+        { k: "us_nasdaq", lk: "chart.s.nasdaq", c: "#5b8cff" },
+        { k: "us_sp500", lk: "chart.s.sp500", c: "#8f7bff" },
+        { k: "us_dow", lk: "chart.s.dow", c: "#4fc3d9" },
+        { k: "kr_kospi", lk: "chart.s.kospi", c: "#ff9e64" },
+        { k: "kr_kosdaq", lk: "chart.s.kosdaq", c: "#f5c451" }
       ],
-      rebase: true,
-      note: "가격대가 다른 지수를 견주기 위해 첫 표시일을 100으로 환산했습니다. 표시일이 쌓일수록 흐름이 길어집니다."
+      rebase: true
     },
     {
-      id: "gold", label: "금",
+      id: "gold", lk: "chart.tab.gold", noteKey: "chart.note.gold",
       series: [
-        { k: "gold_intl_usd", label: "국제 금 ($/oz)", c: "#f5c451", axis: "y" },
-        { k: "gold_krx_krw", label: "KRX 금 (원/g)", c: "#ff9e64", axis: "y1" }
-      ],
-      note: "왼쪽 축은 국제 금(달러/온스), 오른쪽 축은 KRX 금(원/그램)입니다."
+        { k: "gold_intl_usd", lk: "chart.s.goldIntl", c: "#f5c451", axis: "y" },
+        { k: "gold_krx_krw", lk: "chart.s.goldKrx", c: "#ff9e64", axis: "y1" }
+      ]
     },
     {
-      id: "coin", label: "코인",
+      id: "coin", lk: "chart.tab.coin", noteKey: "chart.note.coin",
       series: [
-        { k: "btc_usd", label: "BTC", c: "#f7931a" },
-        { k: "eth_usd", label: "ETH", c: "#8c9eff" },
-        { k: "xrp_usd", label: "XRP", c: "#9fb0c6" },
-        { k: "sol_usd", label: "SOL", c: "#63dcb2" }
+        { k: "btc_usd", lk: "chart.s.btc", c: "#f7931a" },
+        { k: "eth_usd", lk: "chart.s.eth", c: "#8c9eff" },
+        { k: "xrp_usd", lk: "chart.s.xrp", c: "#9fb0c6" },
+        { k: "sol_usd", lk: "chart.s.sol", c: "#63dcb2" }
       ],
-      rebase: true,
-      note: "첫 표시일을 100으로 환산했습니다. 탭하면 각 코인의 실제 달러 시세가 툴팁에 표시됩니다."
+      rebase: true
     },
     {
-      id: "fx", label: "환율·금리",
+      id: "fx", lk: "chart.tab.fx", noteKey: "chart.note.fx",
       series: [
-        { k: "usd_krw", label: "원/달러", c: "#4fc3d9", axis: "y" },
-        { k: "us_10y_yield", label: "미 10년물 금리(%)", c: "#ff7b9c", axis: "y1" }
-      ],
-      note: "왼쪽 축은 원/달러 환율, 오른쪽 축은 미국 10년물 국채 금리(%)입니다."
+        { k: "usd_krw", lk: "chart.s.usdkrw", c: "#4fc3d9", axis: "y" },
+        { k: "us_10y_yield", lk: "chart.s.us10y", c: "#ff7b9c", axis: "y1" }
+      ]
     }
   ];
 
@@ -862,17 +1516,17 @@
       $$(".tab", box).forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"); });
       return;
     }
-    TABS.forEach(function (t) {
+    TABS.forEach(function (tab) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "tab";
       b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", t.id === state.tab ? "true" : "false");
-      b.dataset.tab = t.id;
-      b.textContent = t.label;
+      b.setAttribute("aria-selected", tab.id === state.tab ? "true" : "false");
+      b.dataset.tab = tab.id;
+      b.textContent = t(tab.lk);
       b.addEventListener("click", function () {
-        if (state.tab !== t.id) track("chart_tab_select", { tab_id: t.id, tab_label: t.label });
-        state.tab = t.id;
+        if (state.tab !== tab.id) track("chart_tab_select", { tab_id: tab.id, tab_label: t(tab.lk) });
+        state.tab = tab.id;
         renderChartTabs();
         renderChart();
       });
@@ -882,7 +1536,13 @@
 
   function renderChart() {
     renderChartTabs();
-    var tab = TABS.filter(function (t) { return t.id === state.tab; })[0] || TABS[0];
+    // 언어가 바뀌면 탭·범례 문구를 다시 쓴다.
+    $$(".tab", $("#chartTabs")).forEach(function (b) {
+      var tab = TABS.filter(function (x) { return x.id === b.dataset.tab; })[0];
+      if (tab) b.textContent = t(tab.lk);
+    });
+
+    var tab = TABS.filter(function (x) { return x.id === state.tab; })[0] || TABS[0];
     var rows = state.rows.slice().sort(function (a, b) {
       return String(a.briefing_date).localeCompare(String(b.briefing_date));
     });
@@ -901,7 +1561,7 @@
       }
       if (raw.some(function (v) { return v !== null; })) hasAny = true;
       return {
-        label: s.label,
+        label: t(s.lk),
         data: data,
         raw: raw,
         borderColor: s.c,
@@ -916,12 +1576,12 @@
       };
     });
 
-    $("#chartNote").textContent = tab.note + (rows.length < 2 ? " (현재 데이터 " + rows.length + "일 — 날짜가 쌓이면 선이 이어집니다.)" : "");
+    $("#chartNote").textContent = t(tab.noteKey) + (rows.length < 2 ? t("chart.note.days", { n: rows.length }) : "");
 
     if (state.chart) { state.chart.destroy(); state.chart = null; }
     var canvas = $("#trendChart");
     if (!canvas || !window.Chart) return;
-    if (!hasAny) { $("#chartNote").textContent = "표시할 데이터가 없습니다."; return; }
+    if (!hasAny) { $("#chartNote").textContent = t("chart.none"); return; }
 
     var grid = "rgba(255,255,255,.06)";
     var tick = "#8595ac";
@@ -979,7 +1639,7 @@
                 if (v === null || v === undefined) return ds.label + ": —";
                 if (tab.rebase) {
                   var rv = ds.raw[ctx.dataIndex];
-                  return ds.label + ": " + v.toFixed(2) + " (실제 " + fmt(rv, rv >= 1000 ? 0 : 4) + ")";
+                  return ds.label + ": " + v.toFixed(2) + " (" + t("chart.actual") + " " + fmt(rv, rv >= 1000 ? 0 : 4) + ")";
                 }
                 return ds.label + ": " + fmt(v, v >= 1000 ? 0 : 2);
               }
@@ -994,14 +1654,14 @@
   // ── 주요 뉴스 ───────────────────────────────────────────
   function renderNews(row, d) {
     var body = $("#newsBody");
-    var list = Array.isArray(d.news) ? d.news.filter(function (n) { return n && (n.title || n.summary); }) : [];
+    var en = lang === "en" ? enOf(row) : null;
+    var source = (en && Array.isArray(en.news)) ? en.news : d.news;
+    var list = Array.isArray(source) ? source.filter(function (n) { return n && (n.title || n.summary); }) : [];
 
-    $("#newsSub").textContent = list.length ? list.length + "건" : "";
+    $("#newsSub").textContent = list.length ? t("news.count", { n: list.length }) : "";
 
     if (!list.length) {
-      var msg = state.date < "2026-11-22"
-        ? "주요 뉴스는 2026-11-22 브리핑부터 함께 제공됩니다."
-        : "이 날짜 브리핑에는 주요 뉴스가 포함되어 있지 않습니다.";
+      var msg = state.date < "2026-11-22" ? t("news.emptyEarly") : t("news.empty");
       body.innerHTML = '<div class="empty-state"><span class="big">📰</span>' + esc(msg) + "</div>";
       return;
     }
@@ -1018,7 +1678,7 @@
         '<div class="news-top">' + cat + src + "</div>" +
         (title ? '<h3 class="news-title">' + title + "</h3>" : "") +
         (n.summary ? '<p class="news-sum">' + esc(n.summary) + "</p>" : "") +
-        (url ? '<a class="news-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : "") +
+        (url ? '<a class="news-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("news.read")) + "</a>" : "") +
         "</article>";
     });
     html += "</div>";
@@ -1046,12 +1706,13 @@
   }
 
   function renderReader(row) {
-    var md = row.raw_markdown || "";
+    var en = lang === "en" ? enOf(row) : null;
+    var md = (en && typeof en.markdown === "string" && en.markdown.trim()) ? en.markdown : (row.raw_markdown || "");
     if (!md.trim()) {
-      $("#readerBody").innerHTML = '<div class="empty-state">이 날짜의 브리핑 본문이 없습니다.</div>';
+      $("#readerBody").innerHTML = '<div class="empty-state">' + esc(t("reader.empty")) + "</div>";
       return;
     }
-    // 첫 H1은 화면 상단 제목과 겹치므로 제거
+    // 첫 H1은 상단 날짜·브랜드와 겹치므로 제거
     md = md.replace(/^\s*#\s+.*(\r?\n)+/, "");
     md = preprocessMarkdown(md);
 
@@ -1077,12 +1738,12 @@
     var box = $("#readerBody");
     box.innerHTML = html;
     // 표를 가로 스크롤 컨테이너로 감싸기
-    $$("table", box).forEach(function (t) {
-      if (t.parentElement && t.parentElement.classList.contains("table-wrap")) return;
+    $$("table", box).forEach(function (tb) {
+      if (tb.parentElement && tb.parentElement.classList.contains("table-wrap")) return;
       var w = document.createElement("div");
       w.className = "table-wrap";
-      t.parentNode.insertBefore(w, t);
-      w.appendChild(t);
+      tb.parentNode.insertBefore(w, tb);
+      w.appendChild(tb);
     });
     $("#readerSub").textContent = row.briefing_date;
   }
@@ -1111,15 +1772,15 @@
   }
 
   // 헤딩 글자로 섹션 앵커를 찾는다. '금리'·'환율' 같은 오탐을 피해 패턴을 좁게 둔다.
-  var CRYPTO_HEAD = /암호화폐|가상자산|코인|비트코인/i;
+  var CRYPTO_HEAD = /암호화폐|가상자산|코인|비트코인|crypto|bitcoin/i;
   var GOLD_HEAD = /국제\s*금|금\s*\(|금값|금\s*시세|골드|gold/i;
 
   function findSectionHeading(box) {
     if (!box) return null;
     var hs = $$("h2, h3", box);
     for (var i = 0; i < hs.length; i++) {
-      var t = (hs[i].textContent || "").replace(/\s+/g, " ").trim();
-      if (CRYPTO_HEAD.test(t) || GOLD_HEAD.test(t)) return hs[i];
+      var tx = (hs[i].textContent || "").replace(/\s+/g, " ").trim();
+      if (CRYPTO_HEAD.test(tx) || GOLD_HEAD.test(tx)) return hs[i];
     }
     return null;
   }
@@ -1127,7 +1788,7 @@
   function makeBanner(im, variant) {
     var src = safeUrl(im.image_url);
     if (!src) return null;
-    var cap = im.caption || "브리핑 첨부 이미지";
+    var cap = im.caption || t("img.alt");
     var fig = document.createElement("figure");
     fig.className = "inline-banner " + variant;
     fig.innerHTML =
@@ -1193,14 +1854,14 @@
           var src = safeUrl(im.image_url);
           if (!src) return;
           n++;
-          cards += '<figure class="img-card"><img src="' + esc(src) + '" alt="' + esc(im.caption || "브리핑 첨부 이미지") +
+          cards += '<figure class="img-card"><img src="' + esc(src) + '" alt="' + esc(im.caption || t("img.alt")) +
             '" loading="lazy" class="zoomable">' + (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") + "</figure>";
         });
         if (cards && token === state.imgToken) {
           var sec = document.createElement("section");
           sec.className = "block";
           sec.id = "sec-images";
-          sec.innerHTML = '<div class="sec-head"><h2>첨부 이미지</h2><span class="sub">' + n + "장</span></div>" +
+          sec.innerHTML = '<div class="sec-head"><h2>' + esc(t("img.section")) + '</h2><span class="sub">' + esc(t("img.count", { n: n })) + "</span></div>" +
             '<div class="imgs">' + cards + "</div>";
           $("#sec-reader").after(sec);
         }
@@ -1230,6 +1891,40 @@
     });
   }
 
+  // ── 날짜 컨트롤 이벤트 ───────────────────────────────────
+  $("#dtPrev").addEventListener("click", function () { stepDate(-1); });
+  $("#dtNext").addEventListener("click", function () { stepDate(1); });
+
+  $("#dtBtn").addEventListener("click", function () {
+    if (state.calOpen) closeCal(false);
+    else openCal();
+  });
+
+  $("#dtPop").addEventListener("keydown", onCalKeydown);
+
+  document.addEventListener("pointerdown", function (e) {
+    var pop = $("#dtPop");
+    if (!pop || pop.hidden) return;
+    if (pop.contains(e.target)) return;
+    var btn = $("#dtBtn");
+    if (btn && (btn === e.target || btn.contains(e.target))) return;
+    closeCal(false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeCal(true);
+  });
+
+  window.addEventListener("scroll", function () { if (state.calOpen) positionCal(); }, true);
+  window.addEventListener("resize", function () { if (state.calOpen) positionCal(); });
+
+  // ── 언어 전환 ───────────────────────────────────────────
+  $$(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setLang(b.getAttribute("data-lang"), { track: true });
+    });
+  });
+
   // 예기치 못한 스크립트 오류는 화면에 알린다 (조용히 멈추지 않도록)
   window.addEventListener("error", function (e) {
     if (!e || !e.message) return;
@@ -1242,11 +1937,14 @@
       box.style.maxWidth = "760px";
       document.querySelector("main.wrap").prepend(box);
     }
-    box.textContent = "화면을 그리는 중 오류가 발생했습니다: " + e.message;
+    box.textContent = t("js.error") + e.message;
   });
 
+  lang = detectLang();
+  applyStaticText();
   loadData();
 })();
+
 </script>
 <script>
 /* iOS Safari · 최초 1회 홈 화면 추가(PWA) 안내
