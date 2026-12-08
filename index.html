@@ -325,6 +325,33 @@
   .news-title a:hover{color:#a8c5ff}
   .news-sum{font-size:13px;color:var(--txt-dim);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .news-link{font-size:12.5px;font-weight:700;margin-top:2px;display:inline-flex;align-items:center;gap:4px}
+  /* 관련 테마·종목 칩 — 요약 아래, 원문 링크 위 */
+  .news-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px;min-width:0}
+  .news-tag{
+    display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;
+    font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:.01em;
+    padding:2px 8px;border-radius:999px;border:1px solid transparent;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .news-tag--theme{
+    background:rgba(91,140,255,.14);border-color:rgba(91,140,255,.3);color:#a9c4ff;
+  }
+  .news-tag--stock{
+    background:rgba(255,255,255,.045);border-color:var(--line);color:#c3d0e2;
+  }
+  .news-tag--stock::before{
+    content:"";width:5px;height:5px;border-radius:50%;flex:none;
+    background:#28b487;box-shadow:0 0 0 2px rgba(40,180,135,.16);
+  }
+  .news-impact{
+    display:flex;gap:6px;align-items:flex-start;margin:1px 0 0;
+    font-size:11.5px;line-height:1.5;color:var(--muted);min-width:0;
+  }
+  .news-impact-k{
+    flex:none;font-weight:800;color:#9fb4d4;padding:1px 6px;border-radius:5px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line-soft);
+  }
+  .news-impact-t{min-width:0;overflow-wrap:anywhere}
   .empty-state{
     background:var(--card);border:1px dashed var(--line);border-radius:var(--radius-sm);
     padding:26px 18px;text-align:center;color:var(--muted);font-size:13.5px;
@@ -434,6 +461,7 @@
     .chart-box{height:260px}
     .panel{padding:13px}
     .news-grid{grid-template-columns:1fr}
+    .news-tag{font-size:11px;padding:2px 7px}
     .img-card img{max-height:420px;object-fit:contain;background:#0d131d}
     .inline-banner .banner-shot{height:auto;aspect-ratio:16/9;max-height:230px}
     .inline-banner .banner-cap{font-size:12px;padding:8px 12px}
@@ -741,6 +769,7 @@
       "news.emptyEarly": "주요 뉴스는 2026-11-22 브리핑부터 함께 제공됩니다.",
       "news.empty": "이 날짜 브리핑에는 주요 뉴스가 포함되어 있지 않습니다.",
       "news.read": "원문 보기 ↗",
+      "news.impact": "영향",
       "reader.empty": "이 날짜의 브리핑 본문이 없습니다.",
       "img.section": "첨부 이미지",
       "img.count": "{n}장",
@@ -848,6 +877,7 @@
       "news.emptyEarly": "News is included from the 2026-11-22 briefing onward.",
       "news.empty": "This briefing does not include news items.",
       "news.read": "Read original ↗",
+      "news.impact": "Impact",
       "reader.empty": "No briefing text for this date.",
       "img.section": "Attached Images",
       "img.count": "{n} image(s)",
@@ -1652,6 +1682,48 @@
   }
 
   // ── 주요 뉴스 ───────────────────────────────────────────
+  // 뉴스 카드의 관련 테마·종목 칩. 옛 뉴스(themes/stocks 없음)는 아무 것도 그리지 않는다.
+  function chipList(v) {
+    if (!Array.isArray(v)) return [];
+    var out = [], seen = {};
+    v.forEach(function (x) {
+      if (x === null || x === undefined) return;
+      var s = String(x).trim();
+      if (!s || seen[s]) return;
+      seen[s] = 1;
+      out.push(s);
+    });
+    return out.slice(0, 8);
+  }
+
+  function impactText(v) {
+    if (typeof v === "string") return v.trim();
+    if (Array.isArray(v)) {
+      return v.map(function (x) { return x === null || x === undefined ? "" : String(x).trim(); })
+        .filter(Boolean).join(" · ");
+    }
+    return "";
+  }
+
+  function renderNewsTags(n) {
+    var themes = chipList(n.themes);
+    var stocks = chipList(n.stocks);
+    if (themes.length || stocks.length) {
+      var html = '<div class="news-tags">';
+      themes.forEach(function (s) {
+        html += '<span class="news-tag news-tag--theme">' + esc(s) + "</span>";
+      });
+      stocks.forEach(function (s) {
+        html += '<span class="news-tag news-tag--stock">' + esc(s) + "</span>";
+      });
+      return html + "</div>";
+    }
+    var impact = impactText(n.impact);
+    if (!impact) return "";
+    return '<p class="news-impact"><span class="news-impact-k">' + esc(t("news.impact")) +
+      '</span><span class="news-impact-t">' + esc(impact) + "</span></p>";
+  }
+
   function renderNews(row, d) {
     var body = $("#newsBody");
     var en = lang === "en" ? enOf(row) : null;
@@ -1678,6 +1750,7 @@
         '<div class="news-top">' + cat + src + "</div>" +
         (title ? '<h3 class="news-title">' + title + "</h3>" : "") +
         (n.summary ? '<p class="news-sum">' + esc(n.summary) + "</p>" : "") +
+        renderNewsTags(n) +
         (url ? '<a class="news-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("news.read")) + "</a>" : "") +
         "</article>";
     });
