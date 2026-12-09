@@ -12,6 +12,7 @@
 | --- | --- |
 | 날짜 선택 | DB에 실제로 있는 `briefing_date`만 버튼으로 나열. 오늘(한국시간) 브리핑이 있으면 오늘, 없으면 최신 날짜를 기본 선택 |
 | 오늘의 요약 | `title` · `summary` · `details.as_of_kst` · `details.key_events` · `details.kr_market_note` |
+| 영상 브리핑 | `@dailybriefingkr` 유튜브 최신 8분 롱포(2개)·숏츠(3개) 카드. 정적 `videos.json` 을 읽어 썸네일·배지·날짜를 표시하고 새 탭으로 연다 |
 | 핵심 지표 | 미국 증시(나스닥·S&P500·다우), 국내(코스피·코스닥), 금(국제 $/oz · KRX 원/g), 코인(BTC·ETH·XRP·SOL), 환율·금리(원/달러·미 10년물·김치프리미엄·USDT), 공포·탐욕 지수 |
 | 추이 | Chart.js. `지수` / `금` / `코인` / `환율·금리` 탭. 가격대가 다른 자산은 첫 표시일=100으로 환산해 비교 |
 | 주요 뉴스 | `details.news` 배열(`category`, `title`, `summary`, `source`, `url`)을 카드로 표시. 없는 날짜는 안내 문구 |
@@ -21,6 +22,14 @@
 등락률 색은 국내 관례를 따릅니다: **상승=빨강, 하락=파랑**.
 
 ## 데이터
+
+### 유튜브 영상 (videos.json)
+
+브라우저에서는 `youtube.com/feeds/videos.xml` 을 CORS 때문에 직접 읽을 수 없어, 저장소에 커밋된 `videos.json` 을 화면이 불러 쓴다.
+
+- 수집: `python3 scripts/update_videos.py` — `@dailybriefingkr`(`UCFbzRm9Limc3Qz-Ux-EB3lg`) RSS를 읽어 링크가 `/shorts/` 이거나 제목에 `#Shorts` 가 있으면 숏츠, 아니면 롱폼으로 나누고 최신 롱폼 2개·숏츠 3개를 `videos.json` 에 쓴다. 내용이 그대로면 파일을 건드리지 않는다.
+- 자동 갱신: `.github/workflows/update-videos.yml` 이 매일 09:50·19:10 KST(00:50·10:10 UTC)에 실행하고, 바뀐 게 있으면 커밋·푸시한 뒤 Firebase 배포와 Pages 빌드를 요청한다.
+- 참고: 이 워크플로 파일은 Pickle GitHub App에 Workflows 권한이 없어 Pickle 쪽에서 바로 푸시할 수 없고, 맥미니 `gh`(사용자 계정)로 올렸다. 이후 수정도 같은 방식이 필요하다.
 
 Supabase REST API를 publishable 키로 직접 조회합니다.
 
