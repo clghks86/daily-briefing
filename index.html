@@ -302,8 +302,11 @@
     background:rgba(255,255,255,.05);border:1px solid var(--line-soft);
     border-radius:999px;padding:1px 8px;
   }
-  .vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:11px}
-  .vid-grid--shorts{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .vid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .vid-grid--shorts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* 쇼츠 썸네일은 가로 영상 가운데에 세로 화면이 들어간 형태라, 양옆 흐림을 잘라내고
+     가운데 세로 화면이 보이도록 3:4 로 크롭한다. */
+  .vid-grid--shorts .vid-thumb{aspect-ratio:3/4}
   .vid-card{
     display:flex;flex-direction:column;color:inherit;
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
@@ -461,6 +464,7 @@
   }
   @media (max-width:900px){
     .inline-banner .banner-shot{height:240px}
+    .vid-grid{grid-template-columns:1fr}
   }
 
   /* ---------- states ---------- */
@@ -503,7 +507,7 @@
     .panel{padding:13px}
     .news-grid{grid-template-columns:1fr}
     .news-tag{font-size:11px;padding:2px 7px}
-    .vid-grid{gap:9px;grid-template-columns:1fr}
+    .vid-grid{gap:9px}
     .vid-grid--shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
     .vid-title{font-size:12.5px}
     .vid-badge{font-size:10.5px;padding:2px 7px;left:6px;bottom:6px}
@@ -852,6 +856,7 @@
       "brand": "Daily Briefing",
       "lang.group": "Language",
       "nav.summary": "Summary",
+      "nav.video": "Videos",
       "nav.kpi": "Indicators",
       "nav.trend": "Trends",
       "nav.news": "Top News",
