@@ -2,6 +2,8 @@ name: Deploy to Firebase Hosting
 
 # main 에 웹 파일이 푸시되면 Firebase Hosting 사이트(daily-briefing-284d5)로 자동 배포한다.
 # 서비스 계정 키는 저장소 시크릿 FIREBASE_SERVICE_ACCOUNT 에만 둔다(이 저장소는 PUBLIC).
+# 배포는 scripts/deploy_hosting.py 가 Hosting REST API 로 직접 수행한다
+# (firebase-tools 의 headers 처리 버그를 피하고, firebase.json 의 headers 를 그대로 적용).
 
 on:
   push:
@@ -10,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 concurrency:
   group: firebase-hosting-${{ github.ref }}
@@ -25,10 +26,17 @@ jobs:
       - name: 소스 체크아웃
         uses: actions/checkout@v4
 
-      - name: Firebase Hosting 라이브 배포
-        uses: FirebaseExtended/action-hosting-deploy@v0
+      - name: Python 설정
+        uses: actions/setup-python@v5
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: daily-briefing-284d5
-          channelId: live
+          python-version: '3.12'
+
+      - name: 인증 라이브러리 설치
+        run: python -m pip install --quiet --disable-pip-version-check google-auth
+
+      - name: Firebase Hosting 라이브 배포
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: daily-briefing-284d5
+          DEPLOY_MESSAGE: ${{ github.event.head_commit.message }}
+        run: python scripts/deploy_hosting.py
