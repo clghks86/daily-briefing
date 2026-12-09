@@ -5,7 +5,7 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-09T15:30:36+09:00",
+  "updated_at": "2026-12-09T15:50:00+09:00",
   "longform": [
     {
       "id": "7awZRtqmyKc",
@@ -47,6 +47,16 @@
       "kind": "shorts",
       "published": "2026-12-08T09:38:35+09:00",
       "date": "2026-12-08",
+      "duration_min": null
+    },
+    {
+      "id": "Cp3PdqlTHHE",
+      "title": "데일리 브리핑 2026-12-07 | 코스피 1.9% 갭업·외국인 매도에 반납 #Shorts",
+      "url": "https://www.youtube.com/shorts/Cp3PdqlTHHE",
+      "thumbnail": "https://i.ytimg.com/vi/Cp3PdqlTHHE/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-07T09:42:48+09:00",
+      "date": "2026-12-07",
       "duration_min": null
     }
   ]
