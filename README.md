@@ -49,6 +49,13 @@ bash deploy.sh
 
 `deploy.sh`가 하는 일: 계정 확인 → 저장소 존재 확인(없으면 안내 후 종료) → 커밋 → push → Pages 활성화(main / root) → 라이브 URL이 HTTP 200이 될 때까지 대기 → 로컬 파일과 서빙된 파일의 해시가 같은지 확인.
 
+### Firebase Hosting 자동 배포
+
+`main`에 푸시하면 GitHub Actions(`.github/workflows/deploy-firebase.yml`)가
+`firebase.json` 설정대로 https://daily-briefing-284d5.web.app 에 자동 배포합니다(수동 실행도 가능).
+서비스 계정 키는 저장소 시크릿 `FIREBASE_SERVICE_ACCOUNT` 에만 두고, 이 저장소는 Public이므로
+절대 커밋하지 않습니다. `firebase.json`의 `ignore`로 `android/`(0.5.0 소스)와 `.github/` 는 배포 대상에서 제외합니다.
+
 ## PWA (홈 화면 앱)
 
 - `manifest.webmanifest` · `sw.js` · `icons/`(apple-touch-icon 180, icon 192/512)로 구성되며, 모두 상대경로(`./...`)라 서브패스 `/daily-briefing/`에서도 그대로 동작합니다.

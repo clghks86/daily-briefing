@@ -1,0 +1,60 @@
+{
+  "hosting": {
+    "site": "daily-briefing-284d5",
+    "public": ".",
+    "cleanUrls": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      ".github/**",
+      "android/**",
+      "deploy.sh",
+      "README.md"
+    ],
+    "headers": [
+      {
+        "glob": "/",
+        "headers": {
+          "Cache-Control": "no-cache, max-age=0, must-revalidate"
+        }
+      },
+      {
+        "glob": "/index.html",
+        "headers": {
+          "Cache-Control": "no-cache, max-age=0, must-revalidate"
+        }
+      },
+      {
+        "glob": "/ads.txt",
+        "headers": {
+          "Cache-Control": "no-cache, max-age=0, must-revalidate"
+        }
+      },
+      {
+        "glob": "/privacy.html",
+        "headers": {
+          "Cache-Control": "no-cache, max-age=0, must-revalidate"
+        }
+      },
+      {
+        "glob": "/sw.js",
+        "headers": {
+          "Cache-Control": "no-cache, max-age=0, must-revalidate"
+        }
+      },
+      {
+        "glob": "/manifest.webmanifest",
+        "headers": {
+          "Cache-Control": "no-cache, max-age=0, must-revalidate"
+        }
+      },
+      {
+        "glob": "/icons/**",
+        "headers": {
+          "Cache-Control": "public, max-age=86400"
+        }
+      }
+    ]
+  }
+}
