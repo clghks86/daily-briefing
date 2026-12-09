@@ -190,15 +190,15 @@ def deploy():
         )
 
     call("PATCH", f"{HOSTING}/{name}?update_mask=status", token, body={"status": "FINALIZED"})
+    # Hosting release message 는 255자를 넘길 수 없다. 커밋 메시지 전문(여러 줄 가능)을
+    # 그대로 보내면 400 이 나므로 첫 줄만, 200자까지만 보낸다.
+    raw_msg = os.environ.get("DEPLOY_MESSAGE") or f"GitHub Actions {os.environ.get('GITHUB_SHA', '')[:7]}"
+    release_msg = (str(raw_msg).strip().splitlines() or ["deploy"])[0][:200].strip() or "deploy"
     _, release = call(
         "POST",
         f"{HOSTING}/sites/{site}/releases?versionName={urllib.parse.quote(name, safe='')}",
         token,
-        body={
-            "message": os.environ.get(
-                "DEPLOY_MESSAGE", f"GitHub Actions {os.environ.get('GITHUB_SHA', '')[:7]}"
-            )
-        },
+        body={"message": release_msg},
     )
     print(f"[{site}] 배포 완료: {release.get('name')}")
     print(f"[{site}] 라이브: https://{site}.web.app")
