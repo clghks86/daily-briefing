@@ -587,11 +587,11 @@
     </div>
     <nav class="nav" id="nav">
       <a href="#sec-summary" data-i18n="nav.summary">요약</a>
-      <a href="#sec-videos" data-i18n="nav.video">영상</a>
       <a href="#sec-kpi" data-i18n="nav.kpi">지표</a>
       <a href="#sec-trend" data-i18n="nav.trend">추이</a>
       <a href="#sec-news" data-i18n="nav.news">주요 뉴스</a>
       <a href="#sec-reader" data-i18n="nav.reader">브리핑 전문</a>
+      <a href="#sec-videos" data-i18n="nav.video">영상</a>
     </nav>
   </div>
 </header>
@@ -637,15 +637,6 @@
     <div class="summary" id="summaryCard"></div>
   </section>
 
-  <section class="block" id="sec-videos" hidden>
-    <div class="sec-head">
-      <h2 data-i18n="vid.head">영상 브리핑</h2>
-      <span class="sub" id="vidSub"></span>
-      <a class="vid-channel" id="vidChannel" href="https://www.youtube.com/@dailybriefingkr" target="_blank" rel="noopener" data-i18n="vid.channel">채널 전체 보기 ↗</a>
-    </div>
-    <div class="vid-groups" id="vidBody"></div>
-  </section>
-
   <section class="block" id="sec-kpi" hidden>
     <div class="sec-head"><h2 data-i18n="kpi.head">핵심 지표</h2><span class="sub" data-i18n="kpi.sub">등락률은 해당 브리핑 기준</span></div>
     <div id="kpiBody"></div>
@@ -668,6 +659,16 @@
   <section class="block" id="sec-reader" hidden>
     <div class="sec-head"><h2 data-i18n="reader.head">브리핑 전문</h2><span class="sub" id="readerSub"></span></div>
     <div class="reader" id="readerBody"></div>
+  </section>
+
+  <!-- 영상 브리핑은 항상 마지막 섹션 (--sec-images는 이 섹션 바로 앞에 삽입된다) -->
+  <section class="block" id="sec-videos" hidden>
+    <div class="sec-head">
+      <h2 data-i18n="vid.head">영상 브리핑</h2>
+      <span class="sub" id="vidSub"></span>
+      <a class="vid-channel" id="vidChannel" href="https://www.youtube.com/@dailybriefingkr" target="_blank" rel="noopener" data-i18n="vid.channel">채널 전체 보기 ↗</a>
+    </div>
+    <div class="vid-groups" id="vidBody"></div>
   </section>
 
   <footer class="foot">
@@ -2134,7 +2135,7 @@
         });
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    ["sec-summary", "sec-kpi", "sec-trend", "sec-news", "sec-reader"].forEach(function (id) {
+    ["sec-summary", "sec-kpi", "sec-trend", "sec-news", "sec-reader", "sec-videos"].forEach(function (id) {
       var el = document.getElementById(id); if (el) obs.observe(el);
     });
   }
