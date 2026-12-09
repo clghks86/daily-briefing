@@ -5,8 +5,18 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-09T15:50:00+09:00",
+  "updated_at": "2026-12-09T20:45:04+09:00",
   "longform": [
+    {
+      "id": "LuiMQhRHisI",
+      "title": "FOMC 경계감에 코스피 1.27% 하락 | 12월 9일 장마감 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=LuiMQhRHisI",
+      "thumbnail": "https://i.ytimg.com/vi/LuiMQhRHisI/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-09T18:52:33+09:00",
+      "date": "2026-12-09",
+      "duration_min": 8
+    },
     {
       "id": "7awZRtqmyKc",
       "title": "코스피 2% 반등, 코인은 공포 지속 | 12월 8일 장마감 브리핑 (8분)",
@@ -14,16 +24,6 @@
       "thumbnail": "https://i.ytimg.com/vi/7awZRtqmyKc/hqdefault.jpg",
       "kind": "longform",
       "published": "2026-12-08T18:57:25+09:00",
-      "date": "2026-12-08",
-      "duration_min": 8
-    },
-    {
-      "id": "s47FGytNf-s",
-      "title": "1.9% 갭업 반납, 뉴욕은 프리마켓부터 AI 매도 | 12월 7일 밤 브리핑 (8분)",
-      "url": "https://www.youtube.com/watch?v=s47FGytNf-s",
-      "thumbnail": "https://i.ytimg.com/vi/s47FGytNf-s/hqdefault.jpg",
-      "kind": "longform",
-      "published": "2026-12-08T08:36:50+09:00",
       "date": "2026-12-08",
       "duration_min": 8
     }
