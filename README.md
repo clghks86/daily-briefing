@@ -12,12 +12,12 @@
 | --- | --- |
 | 날짜 선택 | DB에 실제로 있는 `briefing_date`만 버튼으로 나열. 오늘(한국시간) 브리핑이 있으면 오늘, 없으면 최신 날짜를 기본 선택 |
 | 오늘의 요약 | `title` · `summary` · `details.as_of_kst` · `details.key_events` · `details.kr_market_note` |
-| 영상 브리핑 | `@dailybriefingkr` 유튜브 최신 8분 롱포(2개)·숏츠(3개) 카드. 정적 `videos.json` 을 읽어 썸네일·배지·날짜를 표시하고 새 탭으로 연다 |
 | 핵심 지표 | 미국 증시(나스닥·S&P500·다우), 국내(코스피·코스닥), 금(국제 $/oz · KRX 원/g), 코인(BTC·ETH·XRP·SOL), 환율·금리(원/달러·미 10년물·김치프리미엄·USDT), 공포·탐욕 지수 |
 | 추이 | Chart.js. `지수` / `금` / `코인` / `환율·금리` 탭. 가격대가 다른 자산은 첫 표시일=100으로 환산해 비교 |
 | 주요 뉴스 | `details.news` 배열(`category`, `title`, `summary`, `source`, `url`)을 카드로 표시. 없는 날짜는 안내 문구 |
 | 브리핑 전문 | `raw_markdown`을 marked + DOMPurify로 렌더. 표는 모바일에서 가로 스크롤 |
 | 첨부 이미지 | `briefing_images`에 그 날짜 행이 있으면 자동으로 표시(현재 0건) |
+| 영상 브리핑 | `@dailybriefingkr` 유튜브 최신 8분 롱포(2개)·숏츠(3개) 카드. 정적 `videos.json` 을 읽어 썸네일·배지·날짜를 표시하고 새 탭으로 연다. **메뉴·본문 모두 맨 마지막** |
 
 등락률 색은 국내 관례를 따릅니다: **상승=빨강, 하락=파랑**.
 
