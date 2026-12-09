@@ -1,0 +1,70 @@
+name: Update YouTube videos
+
+# scripts/update_videos.py 로 @dailybriefingkr 의 최신 8분 롱폼·쇼츠를 videos.json 에 담는다.
+# 쇼츠는 09:30 KST, 8분 롱폼은 18:30 KST 쯤 올라오므로 그 직후 두 번 돈다.
+#   cron 은 UTC 기준이다 — 00:50 UTC = 09:50 KST, 10:10 UTC = 19:10 KST.
+#
+# GITHUB_TOKEN 으로 만든 push 는 다른 워크플로를 깨우지 않으므로,
+# 파일이 바뀌었을 때는 Firebase 배포(deploy-firebase.yml)와 Pages 빌드를 여기서 직접 요청한다.
+
+on:
+  schedule:
+    - cron: '50 0 * * *'
+    - cron: '10 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: true
+
+jobs:
+  update:
+    name: videos.json 갱신
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 소스 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 최신 롱폼·쇼츠 수집
+        run: python3 scripts/update_videos.py
+
+      - name: 변경분 커밋·푸시
+        id: commit
+        run: |
+          if git diff --quiet -- videos.json; then
+            echo "videos.json 변경 없음"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.json
+          git commit -m "chore: 유튜브 최신 롱폼·쇼츠 videos.json 자동 갱신"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Firebase Hosting 배포 요청
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-firebase.yml --ref main
+
+      - name: GitHub Pages 재빌드 요청
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages 빌드 요청은 건너뜀(push 로 이미 트리거될 수 있음)"
