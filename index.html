@@ -292,6 +292,47 @@
   .fg-marker{position:absolute;top:-4px;width:3px;height:17px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
   .fg-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:7px}
 
+  /* ---------- youtube (8분 롱폼 · 쇼츠) ---------- */
+  .vid-channel{font-size:12.5px;font-weight:700;margin-left:auto;white-space:nowrap}
+  .vid-groups{display:flex;flex-direction:column;gap:16px}
+  .vid-group-head{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:13px;color:var(--muted);font-weight:700}
+  .vid-group-head .ico{font-size:14px;filter:grayscale(.1)}
+  .vid-group-head .n{
+    font-size:11px;font-weight:800;color:#8fa6c4;letter-spacing:.02em;
+    background:rgba(255,255,255,.05);border:1px solid var(--line-soft);
+    border-radius:999px;padding:1px 8px;
+  }
+  .vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:11px}
+  .vid-grid--shorts{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .vid-card{
+    display:flex;flex-direction:column;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+    overflow:hidden;transition:.16s ease;
+  }
+  .vid-card:hover{text-decoration:none;border-color:#2c3a4f;background:var(--card-hover);transform:translateY(-1px)}
+  .vid-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .vid-thumb{position:relative;aspect-ratio:16/9;background:#0d131d;overflow:hidden}
+  .vid-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .vid-badge{
+    position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:800;letter-spacing:.01em;
+    padding:3px 8px;border-radius:6px;color:#fff;background:rgba(8,11,17,.84);
+    border:1px solid rgba(255,255,255,.14);font-variant-numeric:tabular-nums;
+  }
+  .vid-badge--long{background:rgba(91,140,255,.92);border-color:transparent}
+  .vid-badge--shorts{background:rgba(233,64,87,.92);border-color:transparent}
+  .vid-play{
+    position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(8,11,17,.7);border:1px solid rgba(255,255,255,.18);color:#fff;
+  }
+  .vid-play svg{width:10px;height:10px;display:block;margin-left:1px}
+  .vid-meta{padding:9px 11px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .vid-title{
+    font-size:13px;font-weight:700;line-height:1.42;letter-spacing:-.005em;color:var(--txt);margin:0;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .vid-date{font-size:11.5px;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+
   /* ---------- chart ---------- */
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -462,6 +503,11 @@
     .panel{padding:13px}
     .news-grid{grid-template-columns:1fr}
     .news-tag{font-size:11px;padding:2px 7px}
+    .vid-grid{gap:9px;grid-template-columns:1fr}
+    .vid-grid--shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .vid-title{font-size:12.5px}
+    .vid-badge{font-size:10.5px;padding:2px 7px;left:6px;bottom:6px}
+    .vid-play{display:none}
     .img-card img{max-height:420px;object-fit:contain;background:#0d131d}
     .inline-banner .banner-shot{height:auto;aspect-ratio:16/9;max-height:230px}
     .inline-banner .banner-cap{font-size:12px;padding:8px 12px}
@@ -532,6 +578,7 @@
     </div>
     <nav class="nav" id="nav">
       <a href="#sec-summary" data-i18n="nav.summary">요약</a>
+      <a href="#sec-videos" data-i18n="nav.video">영상</a>
       <a href="#sec-kpi" data-i18n="nav.kpi">지표</a>
       <a href="#sec-trend" data-i18n="nav.trend">추이</a>
       <a href="#sec-news" data-i18n="nav.news">주요 뉴스</a>
@@ -579,6 +626,15 @@
   <section class="block" id="sec-summary" hidden>
     <div class="sec-head"><h2 data-i18n="sum.head">오늘의 요약</h2><span class="sub" id="sumSub"></span></div>
     <div class="summary" id="summaryCard"></div>
+  </section>
+
+  <section class="block" id="sec-videos" hidden>
+    <div class="sec-head">
+      <h2 data-i18n="vid.head">영상 브리핑</h2>
+      <span class="sub" id="vidSub"></span>
+      <a class="vid-channel" id="vidChannel" href="https://www.youtube.com/@dailybriefingkr" target="_blank" rel="noopener" data-i18n="vid.channel">채널 전체 보기 ↗</a>
+    </div>
+    <div class="vid-groups" id="vidBody"></div>
   </section>
 
   <section class="block" id="sec-kpi" hidden>
@@ -679,6 +735,7 @@
       "brand": "데일리 브리핑",
       "lang.group": "언어",
       "nav.summary": "요약",
+      "nav.video": "영상",
       "nav.kpi": "지표",
       "nav.trend": "추이",
       "nav.news": "주요 뉴스",
@@ -700,6 +757,14 @@
       "trend.head": "추이",
       "news.head": "주요 뉴스",
       "reader.head": "브리핑 전문",
+      "vid.head": "영상 브리핑",
+      "vid.channel": "채널 전체 보기 ↗",
+      "vid.long": "8분 장마감 브리핑",
+      "vid.shorts": "1분 쇼츠",
+      "vid.badgeLong": "{d}분 롱폼",
+      "vid.badgeShorts": "Shorts",
+      "vid.updated": "유튜브 최신 영상 · {t} 갱신",
+      "vid.aria": "유튜브에서 새 창으로 열기",
       "foot.data": "데이터: Supabase · daily_briefings",
       "foot.personal": "1인용 개인 대시보드",
       "foot.updated": "업데이트",
@@ -808,6 +873,14 @@
       "trend.head": "Trends",
       "news.head": "Top News",
       "reader.head": "Full Briefing",
+      "vid.head": "Video Briefing",
+      "vid.channel": "View channel ↗",
+      "vid.long": "8-min Market Recap",
+      "vid.shorts": "1-min Shorts",
+      "vid.badgeLong": "{d}-min recap",
+      "vid.badgeShorts": "Shorts",
+      "vid.updated": "Latest on YouTube · updated {t}",
+      "vid.aria": "Open on YouTube in a new tab",
       "foot.data": "Data: Supabase · daily_briefings",
       "foot.personal": "Personal dashboard",
       "foot.updated": "Updated",
@@ -937,6 +1010,7 @@
     applyStaticText();
     if (state.date) renderDateBar();
     if (state.rows.length) render();
+    if (videosData) renderVideos();
     if (state.calOpen) { renderCalendar(); positionCal(); }
     if (opts && opts.track && changed) track("language_select", { language: lang });
   }
@@ -1349,6 +1423,96 @@
     if (sub) sub.textContent = t("trend.sub", { n: cnt });
     $("#footStamp").textContent = t("foot.updated") + " " +
       (row.updated_at ? new Date(row.updated_at).toLocaleString(lang === "en" ? "en-US" : "ko-KR", { timeZone: "Asia/Seoul" }) : "—");
+  }
+
+  // ── 유튜브 영상 카드 (8분 롱폼 · 1분 쇼츠) ───────────────────────
+  //  videos.json 은 scripts/update_videos.py 가 매일 09:50·19:10 KST 에 갱신한다.
+  //  브라우저에서는 youtube RSS 를 CORS 로 읽을 수 없어 정적 JSON 을 쓰고,
+  //  실패하면 섹션을 그냥 숨긴다(브리핑 화면을 가로막지 않게).
+  var videosData = null;
+
+  function stampLabel(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (!d || isNaN(d.getTime())) return "";
+    var day, hm;
+    try {
+      day = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(d);
+      hm = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(d);
+    } catch (e) { return ""; }
+    return dateLabel(day) + " " + hm;
+  }
+
+  var VID_ID = /^[A-Za-z0-9_-]{6,20}$/;
+
+  function videoCard(v, kind) {
+    if (!v || !VID_ID.test(String(v.id || ""))) return "";
+    var id = String(v.id);
+    var url = String(v.url || (kind === "shorts" ? "https://www.youtube.com/shorts/" + id
+                                                            : "https://www.youtube.com/watch?v=" + id));
+    var badge = kind === "shorts"
+      ? t("vid.badgeShorts")
+      : t("vid.badgeLong", { d: v.duration_min || 8 });
+    var hd = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+    var sd = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    return '<a class="vid-card" href="' + esc(url) + '" target="_blank" rel="noopener"' +
+      ' data-vid="' + esc(id) + '" data-kind="' + kind + '"' +
+      ' aria-label="' + esc((v.title || "") + " — " + t("vid.aria")) + '">' +
+      '<div class="vid-thumb">' +
+      '<img src="' + esc(hd) + '" data-fallback="' + esc(sd) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' +
+      '<span class="vid-badge vid-badge--' + (kind === "shorts" ? "shorts" : "long") + '">' + esc(badge) + "</span>" +
+      '<span class="vid-play" aria-hidden="true"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1.5 0.8v8.4l7.2-4.2z"/></svg></span>' +
+      "</div>" +
+      '<div class="vid-meta">' +
+      '<p class="vid-title">' + esc(v.title || "") + "</p>" +
+      '<p class="vid-date">' + esc(v.date ? dateLabel(v.date) : "") + "</p>" +
+      "</div></a>";
+  }
+
+  function videoGroup(ico, label, items, kind, count) {
+    var cards = items.map(function (v) { return videoCard(v, kind); }).join("");
+    if (!cards) return "";
+    return '<div class="vid-group">' +
+      '<div class="vid-group-head"><span class="ico" aria-hidden="true">' + ico + "</span>" +
+      esc(label) + '<span class="n">' + esc(t("news.count", { n: count })) + "</span></div>" +
+      '<div class="vid-grid' + (kind === "shorts" ? " vid-grid--shorts" : "") + '">' + cards + "</div></div>";
+  }
+
+  function renderVideos() {
+    var sec = $("#sec-videos"), body = $("#vidBody");
+    if (!sec || !body) return;
+
+    var ch = $("#vidChannel");
+    if (ch) ch.href = (videosData && videosData.channel && videosData.channel.url)
+      ? videosData.channel.url : "https://www.youtube.com/@dailybriefingkr";
+
+    var longs = (videosData && Array.isArray(videosData.longform)) ? videosData.longform : [];
+    var shorts = (videosData && Array.isArray(videosData.shorts)) ? videosData.shorts : [];
+    var html = videoGroup("🎬", t("vid.long"), longs, "longform", longs.length) +
+               videoGroup("📱", t("vid.shorts"), shorts, "shorts", shorts.length);
+    if (!html) { sec.hidden = true; body.innerHTML = ""; return; }
+
+    body.innerHTML = html;
+    body.querySelectorAll("img[data-fallback]").forEach(function (img) {
+      img.addEventListener("error", function () {
+        var fb = img.getAttribute("data-fallback");
+        if (fb && img.src !== fb) { img.removeAttribute("data-fallback"); img.src = fb; }
+      });
+    });
+    var sub = $("#vidSub");
+    if (sub) sub.textContent = videosData.updated_at ? t("vid.updated", { t: stampLabel(videosData.updated_at) }) : "";
+    sec.hidden = false;
+  }
+
+  function loadVideos() {
+    fetch("./videos.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) { videosData = data; renderVideos(); } })
+      .catch(function () { /* videos.json 이 없거나 망가져도 브리핑 화면은 그대로 */ });
   }
 
   function renderSummary(row, d) {
@@ -2016,6 +2180,17 @@
   lang = detectLang();
   applyStaticText();
   loadData();
+  loadVideos();
+
+  // 영상 카드 클릭 — 어느 영상을 눌러 유튜브로 나갔는지 GA4 에 남긴다.
+  var vidBodyEl = $("#vidBody");
+  if (vidBodyEl) {
+    vidBodyEl.addEventListener("click", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".vid-card") : null;
+      if (!card) return;
+      track("video_open", { video_id: card.getAttribute("data-vid") || "", video_kind: card.getAttribute("data-kind") || "" });
+    });
+  }
 })();
 
 </script>

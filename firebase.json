@@ -38,6 +38,12 @@
         }
       },
       {
+        "glob": "/videos.json",
+        "headers": {
+          "Cache-Control": "no-cache, max-age=0, must-revalidate"
+        }
+      },
+      {
         "glob": "/sw.js",
         "headers": {
           "Cache-Control": "no-cache, max-age=0, must-revalidate"

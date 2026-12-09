@@ -1,0 +1,63 @@
+{
+  "channel": {
+    "name": "데일리 브리핑",
+    "handle": "@dailybriefingkr",
+    "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
+    "url": "https://www.youtube.com/@dailybriefingkr"
+  },
+  "updated_at": "2026-12-09T15:30:36+09:00",
+  "longform": [
+    {
+      "id": "7awZRtqmyKc",
+      "title": "코스피 2% 반등, 코인은 공포 지속 | 12월 8일 장마감 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=7awZRtqmyKc",
+      "thumbnail": "https://i.ytimg.com/vi/7awZRtqmyKc/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-08T18:57:25+09:00",
+      "date": "2026-12-08",
+      "duration_min": 8
+    },
+    {
+      "id": "s47FGytNf-s",
+      "title": "1.9% 갭업 반납, 뉴욕은 프리마켓부터 AI 매도 | 12월 7일 밤 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=s47FGytNf-s",
+      "thumbnail": "https://i.ytimg.com/vi/s47FGytNf-s/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-08T08:36:50+09:00",
+      "date": "2026-12-08",
+      "duration_min": 8
+    }
+  ],
+  "shorts": [
+    {
+      "id": "fqWKvjFleM0",
+      "title": "데일리 브리핑 2026-12-09 | 삼성전자 19조 인수·냉각주는 상한가 #Shorts",
+      "url": "https://www.youtube.com/shorts/fqWKvjFleM0",
+      "thumbnail": "https://i.ytimg.com/vi/fqWKvjFleM0/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-09T09:42:48+09:00",
+      "date": "2026-12-09",
+      "duration_min": null
+    },
+    {
+      "id": "Mynd4hXBReU",
+      "title": "데일리 브리핑 2026-12-08 | 코스피 2%대 갭하락·저가 매수로 낙폭 축소 #Shorts",
+      "url": "https://www.youtube.com/shorts/Mynd4hXBReU",
+      "thumbnail": "https://i.ytimg.com/vi/Mynd4hXBReU/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-08T09:38:35+09:00",
+      "date": "2026-12-08",
+      "duration_min": null
+    },
+    {
+      "id": "Cp3PdqlTHHE",
+      "title": "데일리 브리핑 2026-12-07 | 코스피 1.9% 갭업·외국인 매도에 반납 #Shorts",
+      "url": "https://www.youtube.com/shorts/Cp3PdqlTHHE",
+      "thumbnail": "https://i.ytimg.com/vi/Cp3PdqlTHHE/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-07T09:42:48+09:00",
+      "date": "2026-12-07",
+      "duration_min": null
+    }
+  ]
+}
