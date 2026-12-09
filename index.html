@@ -1464,16 +1464,17 @@
       : t("vid.badgeLong", { d: v.duration_min || 8 });
     var hd = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
     var sd = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    var title = String(v.title || "").replace(/\s*#shorts\s*$/i, "").trim() || String(v.title || "");
     return '<a class="vid-card" href="' + esc(url) + '" target="_blank" rel="noopener"' +
       ' data-vid="' + esc(id) + '" data-kind="' + kind + '"' +
-      ' aria-label="' + esc((v.title || "") + " — " + t("vid.aria")) + '">' +
+      ' aria-label="' + esc(title + " — " + t("vid.aria")) + '">' +
       '<div class="vid-thumb">' +
       '<img src="' + esc(hd) + '" data-fallback="' + esc(sd) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' +
       '<span class="vid-badge vid-badge--' + (kind === "shorts" ? "shorts" : "long") + '">' + esc(badge) + "</span>" +
       '<span class="vid-play" aria-hidden="true"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1.5 0.8v8.4l7.2-4.2z"/></svg></span>' +
       "</div>" +
       '<div class="vid-meta">' +
-      '<p class="vid-title">' + esc(v.title || "") + "</p>" +
+      '<p class="vid-title">' + esc(title) + "</p>" +
       '<p class="vid-date">' + esc(v.date ? dateLabel(v.date) : "") + "</p>" +
       "</div></a>";
   }
