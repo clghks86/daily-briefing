@@ -509,6 +509,10 @@
     .news-tag{font-size:11px;padding:2px 7px}
     .vid-grid{gap:9px}
     .vid-grid--shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    /* 모바일에서는 8분 롱폼을 가로형 카드로 줄여 세로 길이를 아꼈다 */
+    .vid-grid:not(.vid-grid--shorts) .vid-card{flex-direction:row;align-items:stretch}
+    .vid-grid:not(.vid-grid--shorts) .vid-thumb{width:46%;flex:none;aspect-ratio:16/9;align-self:center}
+    .vid-grid:not(.vid-grid--shorts) .vid-meta{justify-content:center}
     .vid-title{font-size:12.5px}
     .vid-badge{font-size:10.5px;padding:2px 7px;left:6px;bottom:6px}
     .vid-play{display:none}
