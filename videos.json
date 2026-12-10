@@ -5,8 +5,18 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-10T11:39:27+09:00",
+  "updated_at": "2026-12-10T20:48:00+09:00",
   "longform": [
+    {
+      "id": "0CItQdH6-A0",
+      "title": "반도체 훈풍에 코스피 5,351.09 | 12월 10일 장마감 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=0CItQdH6-A0",
+      "thumbnail": "https://i.ytimg.com/vi/0CItQdH6-A0/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-10T18:52:39+09:00",
+      "date": "2026-12-10",
+      "duration_min": 7
+    },
     {
       "id": "LuiMQhRHisI",
       "title": "FOMC 경계감에 코스피 1.27% 하락 | 12월 9일 장마감 브리핑 (8분)",
@@ -15,16 +25,6 @@
       "kind": "longform",
       "published": "2026-12-09T18:52:33+09:00",
       "date": "2026-12-09",
-      "duration_min": 8
-    },
-    {
-      "id": "7awZRtqmyKc",
-      "title": "코스피 2% 반등, 코인은 공포 지속 | 12월 8일 장마감 브리핑 (8분)",
-      "url": "https://www.youtube.com/watch?v=7awZRtqmyKc",
-      "thumbnail": "https://i.ytimg.com/vi/7awZRtqmyKc/hqdefault.jpg",
-      "kind": "longform",
-      "published": "2026-12-08T18:57:25+09:00",
-      "date": "2026-12-08",
       "duration_min": 8
     }
   ],
