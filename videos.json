@@ -5,7 +5,7 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-09T20:45:04+09:00",
+  "updated_at": "2026-12-10T11:39:27+09:00",
   "longform": [
     {
       "id": "LuiMQhRHisI",
@@ -30,6 +30,16 @@
   ],
   "shorts": [
     {
+      "id": "s56O0Kh5GG0",
+      "title": "데일리 브리핑 2026-12-10 | 연준 인상에도·마이크론 11% 폭등 #Shorts",
+      "url": "https://www.youtube.com/shorts/s56O0Kh5GG0",
+      "thumbnail": "https://i.ytimg.com/vi/s56O0Kh5GG0/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-10T09:44:40+09:00",
+      "date": "2026-12-10",
+      "duration_min": null
+    },
+    {
       "id": "fqWKvjFleM0",
       "title": "데일리 브리핑 2026-12-09 | 삼성전자 19조 인수·냉각주는 상한가 #Shorts",
       "url": "https://www.youtube.com/shorts/fqWKvjFleM0",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-08T09:38:35+09:00",
       "date": "2026-12-08",
-      "duration_min": null
-    },
-    {
-      "id": "Cp3PdqlTHHE",
-      "title": "데일리 브리핑 2026-12-07 | 코스피 1.9% 갭업·외국인 매도에 반납 #Shorts",
-      "url": "https://www.youtube.com/shorts/Cp3PdqlTHHE",
-      "thumbnail": "https://i.ytimg.com/vi/Cp3PdqlTHHE/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-07T09:42:48+09:00",
-      "date": "2026-12-07",
       "duration_min": null
     }
   ]
