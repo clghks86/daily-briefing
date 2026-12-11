@@ -5,7 +5,7 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-10T20:48:00+09:00",
+  "updated_at": "2026-12-11T11:33:14+09:00",
   "longform": [
     {
       "id": "0CItQdH6-A0",
@@ -30,6 +30,16 @@
   ],
   "shorts": [
     {
+      "id": "BX59XTdZaV8",
+      "title": "데일리 브리핑 2026-12-11 | 개장 7분 만에·매도 사이드카 #Shorts",
+      "url": "https://www.youtube.com/shorts/BX59XTdZaV8",
+      "thumbnail": "https://i.ytimg.com/vi/BX59XTdZaV8/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-11T09:40:14+09:00",
+      "date": "2026-12-11",
+      "duration_min": null
+    },
+    {
       "id": "s56O0Kh5GG0",
       "title": "데일리 브리핑 2026-12-10 | 연준 인상에도·마이크론 11% 폭등 #Shorts",
       "url": "https://www.youtube.com/shorts/s56O0Kh5GG0",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-09T09:42:48+09:00",
       "date": "2026-12-09",
-      "duration_min": null
-    },
-    {
-      "id": "Mynd4hXBReU",
-      "title": "데일리 브리핑 2026-12-08 | 코스피 2%대 갭하락·저가 매수로 낙폭 축소 #Shorts",
-      "url": "https://www.youtube.com/shorts/Mynd4hXBReU",
-      "thumbnail": "https://i.ytimg.com/vi/Mynd4hXBReU/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-08T09:38:35+09:00",
-      "date": "2026-12-08",
       "duration_min": null
     }
   ]
