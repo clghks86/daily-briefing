@@ -5,7 +5,7 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-11T20:38:47+09:00",
+  "updated_at": "2026-12-12T09:54:52+09:00",
   "longform": [
     {
       "id": "B6k9uCgQuio",
@@ -30,6 +30,16 @@
   ],
   "shorts": [
     {
+      "id": "wWeQFVinraw",
+      "title": "데일리 브리핑 2026-12-12 | 검은 금요일·코스피 5.36% #Shorts",
+      "url": "https://www.youtube.com/shorts/wWeQFVinraw",
+      "thumbnail": "https://i.ytimg.com/vi/wWeQFVinraw/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-12T09:39:03+09:00",
+      "date": "2026-12-12",
+      "duration_min": null
+    },
+    {
       "id": "BX59XTdZaV8",
       "title": "데일리 브리핑 2026-12-11 | 개장 7분 만에·매도 사이드카 #Shorts",
       "url": "https://www.youtube.com/shorts/BX59XTdZaV8",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-10T09:44:40+09:00",
       "date": "2026-12-10",
-      "duration_min": null
-    },
-    {
-      "id": "fqWKvjFleM0",
-      "title": "데일리 브리핑 2026-12-09 | 삼성전자 19조 인수·냉각주는 상한가 #Shorts",
-      "url": "https://www.youtube.com/shorts/fqWKvjFleM0",
-      "thumbnail": "https://i.ytimg.com/vi/fqWKvjFleM0/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-09T09:42:48+09:00",
-      "date": "2026-12-09",
       "duration_min": null
     }
   ]
