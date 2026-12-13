@@ -5,7 +5,7 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-12T09:54:52+09:00",
+  "updated_at": "2026-12-13T09:36:48+09:00",
   "longform": [
     {
       "id": "B6k9uCgQuio",
@@ -30,6 +30,16 @@
   ],
   "shorts": [
     {
+      "id": "-KoGoWbMpkA",
+      "title": "데일리 브리핑 2026-12-13 | 재개장 기대·야간선물 +1.99% #Shorts",
+      "url": "https://www.youtube.com/shorts/-KoGoWbMpkA",
+      "thumbnail": "https://i.ytimg.com/vi/-KoGoWbMpkA/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-13T09:35:21+09:00",
+      "date": "2026-12-13",
+      "duration_min": null
+    },
+    {
       "id": "wWeQFVinraw",
       "title": "데일리 브리핑 2026-12-12 | 검은 금요일·코스피 5.36% #Shorts",
       "url": "https://www.youtube.com/shorts/wWeQFVinraw",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-11T09:40:14+09:00",
       "date": "2026-12-11",
-      "duration_min": null
-    },
-    {
-      "id": "s56O0Kh5GG0",
-      "title": "데일리 브리핑 2026-12-10 | 연준 인상에도·마이크론 11% 폭등 #Shorts",
-      "url": "https://www.youtube.com/shorts/s56O0Kh5GG0",
-      "thumbnail": "https://i.ytimg.com/vi/s56O0Kh5GG0/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-10T09:44:40+09:00",
-      "date": "2026-12-10",
       "duration_min": null
     }
   ]
