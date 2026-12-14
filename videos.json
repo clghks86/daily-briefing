@@ -5,8 +5,18 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-14T10:08:28+09:00",
+  "updated_at": "2026-12-14T20:58:18+09:00",
   "longform": [
+    {
+      "id": "pAa5o2YXgAk",
+      "title": "코스피 5,131선 회복, 코스닥 3.71퍼센트 급등 | 12월 14일 장마감 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=pAa5o2YXgAk",
+      "thumbnail": "https://i.ytimg.com/vi/pAa5o2YXgAk/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-14T18:55:44+09:00",
+      "date": "2026-12-14",
+      "duration_min": 8
+    },
     {
       "id": "x7ZLveQ3gGc",
       "title": "코스피 5,000선 급락, 미국 반도체 반등 | 12월 13일 장마감 브리핑 (8분)",
@@ -14,16 +24,6 @@
       "thumbnail": "https://i.ytimg.com/vi/x7ZLveQ3gGc/hqdefault.jpg",
       "kind": "longform",
       "published": "2026-12-14T00:19:23+09:00",
-      "date": "2026-12-14",
-      "duration_min": 7
-    },
-    {
-      "id": "4PKoaWmWk0g",
-      "title": "코스피 5% 급락, 미국 반도체 반등은 신호일까 | 12월 12일 장마감 브리핑 (8분)",
-      "url": "https://www.youtube.com/watch?v=4PKoaWmWk0g",
-      "thumbnail": "https://i.ytimg.com/vi/4PKoaWmWk0g/hqdefault.jpg",
-      "kind": "longform",
-      "published": "2026-12-14T00:18:57+09:00",
       "date": "2026-12-14",
       "duration_min": 7
     }
