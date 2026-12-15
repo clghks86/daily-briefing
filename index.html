@@ -568,6 +568,61 @@
   }
   .a2hs-x:hover{background:var(--card-hover);color:var(--txt)}
   .a2hs-x svg{width:14px;height:14px;display:block}
+
+  /* ---------- Android — Play 스토어 앱 안내 토스트 ---------- */
+  .andtoast{
+    position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;
+    padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));
+    pointer-events:none;
+  }
+  .andtoast.on{display:block;pointer-events:auto}
+  /* 토스트가 떠 있는 동안 페이지 끝부분이 가리지 않도록 아래 여백 확보 */
+  body.andtoast-open{padding-bottom:calc(var(--andtoast-h,0px) + 22px + env(safe-area-inset-bottom,0px))}
+  .andtoast-card{
+    position:relative;max-width:540px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+    background:linear-gradient(180deg,#18212f,#111722);
+    border:1px solid rgba(91,140,255,.3);border-radius:14px;
+    box-shadow:0 14px 34px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.05);
+    padding:10px 9px 10px 11px;
+    animation:andtoast-in .32s cubic-bezier(.22,.9,.3,1) both;
+  }
+  @keyframes andtoast-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .andtoast-icon{
+    flex:none;width:36px;height:36px;border-radius:10px;display:block;
+    background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+  }
+  .andtoast-text{flex:1 1 auto;min-width:0}
+  .andtoast-title{
+    margin:0;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.32;color:var(--txt);
+  }
+  .andtoast-desc{margin:2px 0 0;font-size:11.5px;line-height:1.32;color:var(--muted)}
+  .andtoast-cta{
+    flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+    padding:8px 12px;border-radius:999px;color:#fff;
+    background:linear-gradient(180deg,#5b8cff,#3f72f0);
+    box-shadow:0 6px 14px rgba(91,140,255,.32);
+  }
+  .andtoast-cta:hover{text-decoration:none;filter:brightness(1.07)}
+  .andtoast-cta:focus-visible{outline:2px solid #bcd2ff;outline-offset:2px}
+  .andtoast-cta svg{width:10px;height:10px;flex:none;opacity:.95}
+  .andtoast-x{
+    flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+    padding:0;cursor:pointer;background:transparent;border:0;border-radius:8px;color:var(--muted);
+    transition:background .15s ease,color .15s ease;
+  }
+  .andtoast-x:hover{background:var(--card-hover);color:var(--txt)}
+  .andtoast-x:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .andtoast-x svg{width:12px;height:12px;display:block}
+  @media (max-width:400px){
+    .andtoast-card{gap:8px;padding:9px 7px 9px 9px}
+    .andtoast-icon{width:32px;height:32px;border-radius:9px}
+    .andtoast-title{font-size:12.5px}
+    .andtoast-desc{font-size:11px}
+    .andtoast-cta{font-size:12px;padding:7px 10px}
+    .andtoast-x{width:26px;height:26px}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -700,6 +755,23 @@
     <div class="a2hs-actions">
       <button type="button" class="a2hs-never" id="iosA2HSNever" data-i18n="a2hs.never">다시 보지 않기</button>
     </div>
+  </div>
+</div>
+
+<!-- Android — Play 스토어 앱 안내 토스트 (안드로이드 단말에서만 노출) -->
+<div class="andtoast" id="androidToast" role="dialog" aria-modal="false" aria-labelledby="androidToastTitle" aria-describedby="androidToastDesc">
+  <div class="andtoast-card">
+    <img class="andtoast-icon" src="./icons/icon-192.png" alt="" width="36" height="36" />
+    <div class="andtoast-text">
+      <p class="andtoast-title" id="androidToastTitle" data-i18n="androidToast.title">데일리 브리핑 안드로이드 앱 출시</p>
+      <p class="andtoast-desc" id="androidToastDesc" data-i18n="androidToast.desc">앱에서 더 빠르게 확인해 보세요</p>
+    </div>
+    <a class="andtoast-cta" id="androidToastCta" href="https://play.google.com/store/apps/details?id=com.clghks86.dailybriefing" target="_blank" rel="noopener noreferrer" data-i18n-aria="androidToast.ctaAria"><span data-i18n="androidToast.cta">앱 받기</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.9v18.2c0 .5.55.82.98.56l15.2-9.1a.65.65 0 000-1.12L5.08 2.34A.65.65 0 004.1 2.9z" /></svg></a>
+    <button type="button" class="andtoast-x" id="androidToastClose" aria-label="닫기" data-i18n-aria="androidToast.close">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.5 2.5l9 9M11.5 2.5l-9 9" />
+      </svg>
+    </button>
   </div>
 </div>
 
@@ -854,7 +926,12 @@
       "a2hs.d1": "하단 공유 버튼",
       "a2hs.d2": " → <b>“홈 화면에 추가”</b>를 누르면 주소창 없이 바로 열 수 있어요.",
       "a2hs.never": "다시 보지 않기",
-      "a2hs.close": "닫기"
+      "a2hs.close": "닫기",
+      "androidToast.title": "데일리 브리핑 안드로이드 앱 출시",
+      "androidToast.desc": "앱에서 더 빠르게 확인해 보세요",
+      "androidToast.cta": "앱 받기",
+      "androidToast.ctaAria": "Google Play 스토어에서 데일리 브리핑 앱 받기",
+      "androidToast.close": "닫기"
     },
     en: {
       "title": "Daily Briefing · Markets, Crypto & Gold",
@@ -971,7 +1048,12 @@
       "a2hs.d1": "Tap the Share button",
       "a2hs.d2": " → <b>“Add to Home Screen”</b> to open it without the address bar.",
       "a2hs.never": "Don't show again",
-      "a2hs.close": "Close"
+      "a2hs.close": "Close",
+      "androidToast.title": "The Daily Briefing Android app is out",
+      "androidToast.desc": "Check it faster in the app",
+      "androidToast.cta": "Get the app",
+      "androidToast.ctaAria": "Get the Daily Briefing app on Google Play",
+      "androidToast.close": "Close"
     }
   };
 
@@ -2246,6 +2328,68 @@
   if (x) x.addEventListener("click", close);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && el.classList.contains("on")) close();
+  });
+})();
+</script>
+<script>
+/* Android · Play 스토어 앱 안내 토스트
+ * 노출 조건: Android UA + 홈 화면 앱(standalone)·앱 내 WebView 아님 + 최근 7일 안에 닫지 않았을 때 */
+(function () {
+  "use strict";
+  var KEY = "db_android_toast_dismissed";
+  var HIDE_MS = 7 * 24 * 60 * 60 * 1000; // 닫으면 7일간 다시 띄우지 않는다
+  var STORE_URL = "https://play.google.com/store/apps/details?id=com.clghks86.dailybriefing";
+
+  var ua = navigator.userAgent || "";
+  if (!/Android/i.test(ua)) return; // 안드로이드 단말에서만
+  // 앱 내 WebView / 인앱 브라우저에서는 스토어 설치 동선이 어그러지므로 띄우지 않는다.
+  if (/;\s*wv\)|Version\/[\d.]+ Chrome|FBAN|FBAV|Instagram|KAKAOTALK|NAVER\(inapp|Line\//i.test(ua)) return;
+  var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || !!window.navigator.standalone;
+  if (isStandalone) return; // 이미 홈 화면 앱으로 쓰는 중이면 안내할 필요 없음
+
+  var dismissedAt = 0;
+  try { dismissedAt = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { dismissedAt = 0; }
+  if (dismissedAt && (Date.now() - dismissedAt) < HIDE_MS) return;
+
+  var el = document.getElementById("androidToast");
+  var cta = document.getElementById("androidToastCta");
+  if (!el || !cta) return;
+  cta.setAttribute("href", STORE_URL);
+
+  function track(name) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name, { source: "android_toast" }); } catch (e) { /* 분석 실패는 무시 */ }
+  }
+
+  function show() {
+    el.classList.add("on");
+    document.body.classList.add("andtoast-open");
+    var card = el.querySelector(".andtoast-card");
+    if (card) document.documentElement.style.setProperty("--andtoast-h", card.offsetHeight + "px");
+    track("android_app_toast_show");
+  }
+
+  function hide() {
+    el.classList.remove("on");
+    document.body.classList.remove("andtoast-open");
+  }
+
+  var timer = setTimeout(show, 900);
+
+  var x = document.getElementById("androidToastClose");
+  if (x) x.addEventListener("click", function () {
+    clearTimeout(timer);
+    hide();
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { /* 저장 불가해도 닫기만 */ }
+    track("android_app_toast_dismiss");
+  });
+
+  // 스토어로 나가면 토스트는 이번 화면에서만 내린다(설치 여부는 알 수 없으므로 숨김을 저장하지 않는다).
+  cta.addEventListener("click", function () { clearTimeout(timer); track("android_app_toast_click"); hide(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && el.classList.contains("on")) {
+      if (x) x.click();
+    }
   });
 })();
 </script>

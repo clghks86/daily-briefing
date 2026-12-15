@@ -71,6 +71,13 @@ bash deploy.sh
 - iOS Safari에서 열고 **공유 → 홈 화면에 추가**를 하면 주소창 없는 전체 화면 앱으로 뜹니다(`apple-mobile-web-app-capable`, `black-translucent` + `env(safe-area-inset-*)` 여백).
 - 서비스 워커는 HTML과 Supabase 응답을 캐시로 가두지 않습니다. 페이지는 네트워크 우선(오프라인일 때만 마지막 사본), 외부 출처 요청은 그대로 통과, 같은 출처 정적 파일만 캐시합니다. 그래서 매일 새 브리핑이 그대로 보입니다.
 
+## 안드로이드 앱 안내 토스트
+
+- 안드로이드 브라우저로 열면 화면 하단에 "데일리 브리핑 안드로이드 앱 출시" 토스트가 하나 뜨고(`#androidToast`), `앱 받기`를 누르면 Play 스토어(`com.clghks86.dailybriefing`)로 넘어갑니다.
+- 노출 조건: UA에 `Android` 포함 + 홈 화면 앱(standalone) 아님 + 앱 내 WebView·인앱 브라우저(`; wv)`, `Version/x Chrome`, FBAN/FBAV, Instagram, KAKAOTALK, NAVER(inapp, Line) 아님. iOS·PC에서는 뜨지 않습니다.
+- `✕`로 닫으면 `localStorage["db_android_toast_dismissed"]`에 시각을 남겨 **7일간** 다시 띄우지 않습니다. 스토어로 나가는 클릭은 토스트만 내리고 저장하지 않습니다.
+- 문구는 `KO | EN` 사전의 `androidToast.*` 키를 그대로 씁니다. 관련 코드는 `index.html`의 `.andtoast` CSS · `#androidToast` 마크업 · 파일 끝 스크립트입니다.
+
 ## 로컬 수정
 
 `index.html` 하나만 고치면 됩니다. CSS 변수는 파일 상단 `:root`에 모여 있습니다.
