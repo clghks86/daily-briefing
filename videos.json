@@ -5,7 +5,7 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-14T20:58:18+09:00",
+  "updated_at": "2026-12-15T10:11:30+09:00",
   "longform": [
     {
       "id": "pAa5o2YXgAk",
@@ -30,6 +30,16 @@
   ],
   "shorts": [
     {
+      "id": "J0VE-kc9Yco",
+      "title": "데일리 브리핑 2026-12-15 | 외국인 8일째 매도·코스피 -1.48% #Shorts",
+      "url": "https://www.youtube.com/shorts/J0VE-kc9Yco",
+      "thumbnail": "https://i.ytimg.com/vi/J0VE-kc9Yco/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-15T09:56:31+09:00",
+      "date": "2026-12-15",
+      "duration_min": null
+    },
+    {
       "id": "rokn5-ATgZg",
       "title": "데일리 브리핑 2026-12-14 | 개장 반등·코스피 +1.90% #Shorts",
       "url": "https://www.youtube.com/shorts/rokn5-ATgZg",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-13T09:35:21+09:00",
       "date": "2026-12-13",
-      "duration_min": null
-    },
-    {
-      "id": "wWeQFVinraw",
-      "title": "데일리 브리핑 2026-12-12 | 검은 금요일·코스피 5.36% #Shorts",
-      "url": "https://www.youtube.com/shorts/wWeQFVinraw",
-      "thumbnail": "https://i.ytimg.com/vi/wWeQFVinraw/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-12T09:39:03+09:00",
-      "date": "2026-12-12",
       "duration_min": null
     }
   ]
