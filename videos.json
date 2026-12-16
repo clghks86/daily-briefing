@@ -5,7 +5,7 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-15T20:44:35+09:00",
+  "updated_at": "2026-12-16T10:10:06+09:00",
   "longform": [
     {
       "id": "bhmbBPEnN5o",
@@ -30,6 +30,16 @@
   ],
   "shorts": [
     {
+      "id": "GA6y5Eh73r0",
+      "title": "데일리 브리핑 2026-12-16 | 근원 PPI 쇼크·코스피 -2.78% #Shorts",
+      "url": "https://www.youtube.com/shorts/GA6y5Eh73r0",
+      "thumbnail": "https://i.ytimg.com/vi/GA6y5Eh73r0/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-16T09:56:20+09:00",
+      "date": "2026-12-16",
+      "duration_min": null
+    },
+    {
       "id": "J0VE-kc9Yco",
       "title": "데일리 브리핑 2026-12-15 | 외국인 8일째 매도·코스피 -1.48% #Shorts",
       "url": "https://www.youtube.com/shorts/J0VE-kc9Yco",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-14T09:56:18+09:00",
       "date": "2026-12-14",
-      "duration_min": null
-    },
-    {
-      "id": "-KoGoWbMpkA",
-      "title": "데일리 브리핑 2026-12-13 | 재개장 기대·야간선물 +1.99% #Shorts",
-      "url": "https://www.youtube.com/shorts/-KoGoWbMpkA",
-      "thumbnail": "https://i.ytimg.com/vi/-KoGoWbMpkA/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-13T09:35:21+09:00",
-      "date": "2026-12-13",
       "duration_min": null
     }
   ]
