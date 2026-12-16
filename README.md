@@ -17,18 +17,21 @@
 | 주요 뉴스 | `details.news` 배열(`category`, `title`, `summary`, `source`, `url`)을 카드로 표시. 없는 날짜는 안내 문구 |
 | 브리핑 전문 | `raw_markdown`을 marked + DOMPurify로 렌더. 표는 모바일에서 가로 스크롤 |
 | 첨부 이미지 | `briefing_images`에 그 날짜 행이 있으면 자동으로 표시(현재 0건) |
-| 영상 브리핑 | `@dailybriefingkr` 유튜브 최신 8분 롱포(2개)·숏츠(3개) 카드. 정적 `videos.json` 을 읽어 썸네일·배지·날짜를 표시하고 새 탭으로 연다. **메뉴·본문 모두 맨 마지막** |
+| 영상 브리핑 | `@dailybriefingkr` 유튜브 최신 8분 롱포(2개)·숏츠(3개) 카드. Supabase `briefing_videos` 를 읽어(실패 시 정적 `videos.json` 폴백) 썸네일·배지·날짜를 표시하고 새 탭으로 연다. **메뉴·본문 모두 맨 마지막** |
 
 등락률 색은 국내 관례를 따릅니다: **상승=빨강, 하락=파랑**.
 
 ## 데이터
 
-### 유튜브 영상 (videos.json)
+### 유튜브 영상 (briefing_videos 테이블 · 2026-12-16~)
 
-브라우저에서는 `youtube.com/feeds/videos.xml` 을 CORS 때문에 직접 읽을 수 없어, 저장소에 커밋된 `videos.json` 을 화면이 불러 쓴다.
+영상 목록의 원본은 Supabase 테이블 `briefing_videos` 다. 브라우저에서는 `youtube.com/feeds/videos.xml` 을 CORS 때문에 직접 읽을 수 없어, 맥미니 n8n 이 RSS 를 읽어 DB 에 넣고 화면은 Supabase REST 를 조회한다.
 
-- 수집: `python3 scripts/update_videos.py` — `@dailybriefingkr`(`UCFbzRm9Limc3Qz-Ux-EB3lg`) RSS를 읽어 링크가 `/shorts/` 이거나 제목에 `#Shorts` 가 있으면 숏츠, 아니면 롱폼으로 나누고 최신 롱폼 2개·숏츠 3개를 `videos.json` 에 쓴다. 내용이 그대로면 파일을 건드리지 않는다.
-- 자동 갱신: `.github/workflows/update-videos.yml` 이 매일 09:50·19:10 KST(00:50·10:10 UTC)에 실행하고, 바뀐 게 있으면 커밋·푸시한 뒤 Firebase 배포와 Pages 빌드를 요청한다.
+- 테이블: `briefing_videos`(`video_id` PK, `kind` `shorts|longform`, `title`, `url`, `thumbnail_url`, `published_at`, `briefing_date`, `updated_at`) — RLS on, `anon` SELECT 허용.
+- 수집: 맥미니 n8n 워크플로 `10 데일리 브리핑 영상 수집` (매일 10:00·19:10 KST, Asia/Seoul) 이 `@dailybriefingkr`(`UCFbzRm9Limc3Qz-Ux-EB3lg`) RSS 를 읽어 `video_id` 기준 UPSERT 한다. 화면은 `published_at` 최신순으로 읽어 롱폼 2개·숏츠 3개를 보여 준다.
+- 백필·수동 동기화: `python3 scripts/sync_videos_supabase.py` (기존 `videos.json` + RSS 합쳐 UPSERT, `--dry-run` 지원).
+- 폴백: Supabase 조회가 실패하거나 비어 있으면 저장소의 `videos.json` 을 불러 쓴다. 이 파일은 이제 `python3 scripts/update_videos.py` 로만 수동 갱신한다.
+- 기존 GitHub Actions `.github/workflows/update-videos.yml` 은 n8n 으로 이관해 `schedule` 을 꺼 두고 `workflow_dispatch` 만 남겼다.
 - 참고: 이 워크플로 파일은 Pickle GitHub App에 Workflows 권한이 없어 Pickle 쪽에서 바로 푸시할 수 없고, 맥미니 `gh`(사용자 계정)로 올렸다. 이후 수정도 같은 방식이 필요하다.
 
 Supabase REST API를 publishable 키로 직접 조회합니다.
@@ -36,6 +39,7 @@ Supabase REST API를 publishable 키로 직접 조회합니다.
 ```
 GET {SUPABASE_URL}/rest/v1/daily_briefings?select=*&order=briefing_date.desc
 GET {SUPABASE_URL}/rest/v1/briefing_images?briefing_date=eq.{date}&order=sort_order.asc
+GET {SUPABASE_URL}/rest/v1/briefing_videos?select=*&order=published_at.desc
 ```
 
 `daily_briefings` 컬럼: `briefing_date, title, summary, us_dow, us_dow_chg, us_sp500, us_sp500_chg, us_nasdaq, us_nasdaq_chg, kr_kospi, kr_kospi_chg, kr_kosdaq, kr_kosdaq_chg, usd_krw, us_10y_yield, gold_intl_usd, gold_intl_chg, gold_krx_krw, gold_krx_chg, btc_usd, btc_krw, btc_chg, eth_usd, eth_krw, eth_chg, xrp_usd, xrp_krw, xrp_chg, usdt_usd, usdt_krw, sol_usd, sol_krw, sol_chg, kimchi_premium, fear_greed_index, details, raw_markdown`

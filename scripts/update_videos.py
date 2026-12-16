@@ -11,7 +11,10 @@
   python3 scripts/update_videos.py --dry-run  # 쓰지 않고 결과만 출력
   python3 scripts/update_videos.py --long 2 --shorts 3
 
-GitHub Actions(.github/workflows/update-videos.yml)가 매일 09:50 · 19:10 KST 에 실행한다.
+2026-12-16 부터 영상 목록의 원본은 Supabase `briefing_videos` 이고, 맥미니 n8n 워크플로
+`10 데일리 브리핑 영상 수집` 이 매일 10:00·19:10 KST 에 RSS 를 읽어 UPSERT 한다.
+이 스크립트는 대시보드 폴백용 `videos.json` 을 수동으로 갱신할 때만 쓴다
+(.github/workflows/update-videos.yml 의 schedule 은 꺼 두고 workflow_dispatch 만 남김).
 YouTube RSS 는 데이터센터 IP 에서 503 을 간헐적으로 돌려주므로 여러 번 재시도한다.
 끝내 받지 못하면 기존 videos.json 을 그대로 두고 경고만 남긴다(다음 실행에서 다시 시도).
 """

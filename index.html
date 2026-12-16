@@ -1519,10 +1519,13 @@
   }
 
   // ── 유튜브 영상 카드 (8분 롱폼 · 1분 쇼츠) ───────────────────────
-  //  videos.json 은 scripts/update_videos.py 가 매일 09:50·19:10 KST 에 갱신한다.
-  //  브라우저에서는 youtube RSS 를 CORS 로 읽을 수 없어 정적 JSON 을 쓰고,
-  //  실패하면 섹션을 그냥 숨긴다(브리핑 화면을 가로막지 않게).
+  //  맥미니 n8n `10 데일리 브리핑 영상 수집` 이 @dailybriefingkr RSS 를 읽어
+  //  Supabase `briefing_videos` 에 매일 10:00·19:10 KST UPSERT 한다.
+  //  여기서는 Supabase REST(briefing_videos, 최신순)를 먼저 읽고,
+  //  네트워크 오류·빈 응답이면 기존 정적 ./videos.json 으로 폴백한다.
+  //  둘 다 실패하면 섹션을 그냥 숨긴다(브리핑 화면을 가로막지 않게).
   var videosData = null;
+  var VIDEOS_LONG_MAX = 2, VIDEOS_SHORTS_MAX = 3;
 
   function stampLabel(iso) {
     if (!iso) return "";
@@ -1602,11 +1605,80 @@
     sec.hidden = false;
   }
 
-  function loadVideos() {
+  function applyVideos(data) {
+    if (data) { videosData = data; renderVideos(); }
+  }
+
+  function loadVideosFallback() {
     fetch("./videos.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) { if (data) { videosData = data; renderVideos(); } })
+      .then(applyVideos)
       .catch(function () { /* videos.json 이 없거나 망가져도 브리핑 화면은 그대로 */ });
+  }
+
+  function kstDateOf(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (!d || isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(d);
+    } catch (e) { return ""; }
+  }
+
+  // briefing_videos 행 하나를 화면 카드용 객체로 바꾼다.
+  function videoFromRow(r) {
+    if (!r) return null;
+    var id = String(r.video_id || "");
+    if (!VID_ID.test(id)) return null;
+    var kind = r.kind === "shorts" ? "shorts" : "longform";
+    var date = String(r.briefing_date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = kstDateOf(r.published_at);
+    var m = String(r.title || "").match(/\((\d{1,3})\s*분\)/);
+    return {
+      id: id,
+      title: String(r.title || ""),
+      url: String(r.url || ""),
+      kind: kind,
+      published: r.published_at || "",
+      date: date,
+      duration_min: m ? parseInt(m[1], 10) : null
+    };
+  }
+
+  // DB 행(최신순)을 기존 renderVideos 가 쓰는 { longform, shorts, updated_at } 모양으로 묶는다.
+  function videosFromRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return null;
+    var longs = [], shorts = [], updated = "";
+    rows.forEach(function (r) {
+      var v = videoFromRow(r);
+      if (!v) return;
+      (v.kind === "shorts" ? shorts : longs).push(v);
+      if (r.updated_at && String(r.updated_at) > updated) updated = String(r.updated_at);
+    });
+    if (!longs.length && !shorts.length) return null;
+    var byPub = function (a, b) { return String(b.published).localeCompare(String(a.published)); };
+    longs.sort(byPub);
+    shorts.sort(byPub);
+    return {
+      channel: { url: "https://www.youtube.com/@dailybriefingkr" },
+      updated_at: updated || null,
+      longform: longs.slice(0, VIDEOS_LONG_MAX),
+      shorts: shorts.slice(0, VIDEOS_SHORTS_MAX)
+    };
+  }
+
+  function loadVideos() {
+    var url = SUPABASE_URL + "/rest/v1/briefing_videos?select=video_id,kind,title,url," +
+      "thumbnail_url,published_at,briefing_date,updated_at&order=published_at.desc";
+    fetch(url, { headers: HEADERS, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (rows) {
+        var data = videosFromRows(rows);
+        if (data) applyVideos(data); else loadVideosFallback();
+      })
+      .catch(function () { loadVideosFallback(); });
   }
 
   function renderSummary(row, d) {
