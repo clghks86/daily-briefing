@@ -77,10 +77,11 @@ bash deploy.sh
 
 ## 수익링크 허브 자체 배너
 
-- 날짜 선택 바 바로 아래(요약 섹션 앞) `#affiliate-banner-slot` 에 수익링크 허브의 자체 배너 SDK(`https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js`)를 `data-app="daily-briefing"` 으로 붙입니다. 요약 카드는 이미지·전문이 길어 모바일에서 네 화면을 넘기 때문에, 첫 화면에서 바로 보이는 요약 앞에 둡니다. 배너 문구·이미지·로테이션·노출/클릭 통계는 허브 관리 화면(「배너 광고」)에서 바꿉니다.
-- `index.html` 끝의 스크립트 태그 하나로 동작하고, 배너가 없거나 허브에 못 닿으면 슬롯이 `:empty` 로 숨습니다. 대가성 고지 문구는 서버가 배너와 함께 내려 줍니다.
+- 화면 **하단 고정**(`#affiliate-banner-slot` — `position:fixed; bottom:0; z-index:70`)에 수익링크 허브의 자체 배너 SDK(`https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js`)를 `data-app="daily-briefing"`·`data-count="10"`·`data-interval="10000"` 으로 붙입니다. 목록을 받아 **10초마다 자동으로 롤링**하고, 2개 이상이면 점(dot) 인디케이터가 나옵니다. 배너 문구·이미지·로테이션·노출/클릭 통계는 허브 관리 화면(「배너 광고」)에서 바꿉니다.
+- iOS 홈 화면 앱(PWA)의 홈 인디케이터·노치 영역을 피해 `env(safe-area-inset-bottom)` 여백을 함께 잡습니다. 위젯이 재는 배너 높이를 CSS 변수 `--ah-ad-height` 로 받아 `main.wrap` 의 `padding-bottom` 을 배너 높이 + 30px + safe-area 만큼 늘려, 맨 아래 콘텐츠와 푸터가 배너에 가리지 않습니다.
+- `index.html` 끝의 스크립트 태그 하나로 동작하고, 배너가 없거나 허브에 못 닿으면 슬롯이 `:empty` 로 숨고 여백도 늘지 않습니다. 대가성 고지 문구는 서버가 배너와 함께 내려 줍니다.
 - 안드로이드 앱 WebView(`; wv)`, `window.Android` 등)에서는 SDK가 스스로 빠지고, 서비스 워커(`sw.js`)는 외부 출처(`macmini.tail117303.ts.net`) 요청을 가로채지 않아 그대로 통과합니다.
-- 배너 색은 대시보드 다크 테마 변수(`--card`·`--line`·`--txt`)에 맞춰 `#affiliate-banner-slot .ah-ad` 에서 덮어썼습니다.
+- 배너 색은 대시보드 다크 테마 변수(`--card`·`--line`·`--txt`)에 맞춰 `#affiliate-banner-slot .ah-ad` 에서 덮어썼고, 데스크톱에서는 가운데 정렬된 최대 720px 폭으로 보입니다.
 
 ## 안드로이드 앱 안내 토스트
 

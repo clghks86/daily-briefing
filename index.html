@@ -232,8 +232,12 @@
   /* ---------- cards ---------- */
   section.block{margin-top:26px}
 
-  /* ---------- 자체 배너 광고 (수익링크 허브 SDK — 날짜 바 아래, 요약 앞) ---------- */
-  #affiliate-banner-slot{margin-top:18px}
+  /* ---------- 자체 배너 광고 (수익링크 허브 SDK — 화면 하단 고정, 10초 자동 롤링) ---------- */
+  #affiliate-banner-slot{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));
+    pointer-events:none;
+  }
   #affiliate-banner-slot:empty{display:none}
   #affiliate-banner-slot .ah-ad{
     --ah-bg:var(--card);
@@ -241,10 +245,20 @@
     --ah-text:var(--txt);
     --ah-muted:var(--muted);
     --ah-chip:var(--card-2);
-    margin:0;
+    margin:0 auto;
+    width:100%;
+    max-width:720px;
+    pointer-events:auto;
   }
+  #affiliate-banner-slot .ah-ad__card{box-shadow:0 10px 30px rgba(0,0,0,.45)}
   #affiliate-banner-slot .ah-ad__badge{color:#ffd7b0;background:#3a2413}
   #affiliate-banner-slot .ah-ad__close{background:var(--card);color:var(--muted)}
+  #affiliate-banner-slot .ah-ad__dot::before{background:rgba(255,255,255,.28)}
+  #affiliate-banner-slot .ah-ad__dot.is-active::before{background:#ff8a3d}
+  /* 하단 고정 배너가 본문 끝을 가리지 않도록 배너 높이(위젯이 --ah-ad-height 로 알려 줌) + 여유만큼 여백 확보 */
+  body:has(#affiliate-banner-slot .ah-ad) .wrap{
+    padding-bottom:calc(var(--ah-ad-height, 104px) + 30px + env(safe-area-inset-bottom,0px));
+  }
   .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
   .sec-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;flex:none}
   .sec-head .sub{font-size:12.5px;color:var(--muted)}
@@ -689,9 +703,6 @@
 
   <div class="lang-notice" id="langNotice" role="status" hidden>English translation is not available for this date yet — showing Korean original.</div>
 
-  <!-- 수익링크 허브 자체 배너 — SDK(ad-banner.js)가 이 슬롯에 렌더한다 (로테이션) -->
-  <div id="affiliate-banner-slot"></div>
-
   <div id="app">
     <div class="summary">
       <div class="skeleton sk-line" style="width:60%"></div>
@@ -749,6 +760,9 @@
     <span data-i18n="foot.personal">1인용 개인 대시보드</span>
   </footer>
 </main>
+
+<!-- 수익링크 허브 자체 배너 — SDK(ad-banner.js)가 화면 하단 고정 슬롯에 렌더한다 (10개·10초 롤링) -->
+<div id="affiliate-banner-slot"></div>
 
 <!-- iOS Safari 최초 1회 — 홈 화면에 추가(PWA) 안내 -->
 <div class="a2hs" id="iosA2HS" role="dialog" aria-modal="false" aria-labelledby="iosA2HSTitle" aria-describedby="iosA2HSDesc">
@@ -2482,7 +2496,7 @@
   });
 })();
 </script>
-<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="3"></script>
+<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.0" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="10" data-interval="10000"></script>
 <script>
 /* PWA 서비스 워커 등록 — 첫 화면 로딩을 방해하지 않도록 load 이후에 */
 (function () {
