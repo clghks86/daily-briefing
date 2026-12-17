@@ -75,6 +75,13 @@ bash deploy.sh
 - iOS Safari에서 열고 **공유 → 홈 화면에 추가**를 하면 주소창 없는 전체 화면 앱으로 뜹니다(`apple-mobile-web-app-capable`, `black-translucent` + `env(safe-area-inset-*)` 여백).
 - 서비스 워커는 HTML과 Supabase 응답을 캐시로 가두지 않습니다. 페이지는 네트워크 우선(오프라인일 때만 마지막 사본), 외부 출처 요청은 그대로 통과, 같은 출처 정적 파일만 캐시합니다. 그래서 매일 새 브리핑이 그대로 보입니다.
 
+## 수익링크 허브 자체 배너
+
+- 날짜 선택 바 바로 아래(요약 섹션 앞) `#affiliate-banner-slot` 에 수익링크 허브의 자체 배너 SDK(`https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js`)를 `data-app="daily-briefing"` 으로 붙입니다. 요약 카드는 이미지·전문이 길어 모바일에서 네 화면을 넘기 때문에, 첫 화면에서 바로 보이는 요약 앞에 둡니다. 배너 문구·이미지·로테이션·노출/클릭 통계는 허브 관리 화면(「배너 광고」)에서 바꿉니다.
+- `index.html` 끝의 스크립트 태그 하나로 동작하고, 배너가 없거나 허브에 못 닿으면 슬롯이 `:empty` 로 숨습니다. 대가성 고지 문구는 서버가 배너와 함께 내려 줍니다.
+- 안드로이드 앱 WebView(`; wv)`, `window.Android` 등)에서는 SDK가 스스로 빠지고, 서비스 워커(`sw.js`)는 외부 출처(`macmini.tail117303.ts.net`) 요청을 가로채지 않아 그대로 통과합니다.
+- 배너 색은 대시보드 다크 테마 변수(`--card`·`--line`·`--txt`)에 맞춰 `#affiliate-banner-slot .ah-ad` 에서 덮어썼습니다.
+
 ## 안드로이드 앱 안내 토스트
 
 - 안드로이드 브라우저로 열면 화면 하단에 "데일리 브리핑 안드로이드 앱 출시" 토스트가 하나 뜨고(`#androidToast`), `앱 받기`를 누르면 Play 스토어(`com.clghks86.dailybriefing`)로 넘어갑니다.

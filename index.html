@@ -231,6 +231,20 @@
 
   /* ---------- cards ---------- */
   section.block{margin-top:26px}
+
+  /* ---------- 자체 배너 광고 (수익링크 허브 SDK — 날짜 바 아래, 요약 앞) ---------- */
+  #affiliate-banner-slot{margin-top:18px}
+  #affiliate-banner-slot:empty{display:none}
+  #affiliate-banner-slot .ah-ad{
+    --ah-bg:var(--card);
+    --ah-line:var(--line);
+    --ah-text:var(--txt);
+    --ah-muted:var(--muted);
+    --ah-chip:var(--card-2);
+    margin:0;
+  }
+  #affiliate-banner-slot .ah-ad__badge{color:#ffd7b0;background:#3a2413}
+  #affiliate-banner-slot .ah-ad__close{background:var(--card);color:var(--muted)}
   .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
   .sec-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;flex:none}
   .sec-head .sub{font-size:12.5px;color:var(--muted)}
@@ -674,6 +688,9 @@
   </div>
 
   <div class="lang-notice" id="langNotice" role="status" hidden>English translation is not available for this date yet — showing Korean original.</div>
+
+  <!-- 수익링크 허브 자체 배너 — SDK(ad-banner.js)가 이 슬롯에 렌더한다 (로테이션) -->
+  <div id="affiliate-banner-slot"></div>
 
   <div id="app">
     <div class="summary">
@@ -2465,6 +2482,7 @@
   });
 })();
 </script>
+<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="3"></script>
 <script>
 /* PWA 서비스 워커 등록 — 첫 화면 로딩을 방해하지 않도록 load 이후에 */
 (function () {
