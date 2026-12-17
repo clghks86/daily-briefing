@@ -232,11 +232,18 @@
   /* ---------- cards ---------- */
   section.block{margin-top:26px}
 
-  /* ---------- 자체 배너 광고 (수익링크 허브 SDK — 화면 하단 고정, 10초 자동 롤링) ---------- */
+  /* ---------- 자체 배너 광고 (수익링크 허브 SDK — 화면 맨 아래 도킹 바, 10초 자동 롤링·좌우 스와이프) ----------
+     슬롯 자체가 bottom:0 에 딱 붙는 불투명 다크 띠(상단 구분선 + safe-area 까지 채움)라서
+     배너가 붕 뜨거나 아래로 본문 글씨가 비치지 않는다. */
   #affiliate-banner-slot{
     position:fixed;left:0;right:0;bottom:0;z-index:70;
-    padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));
-    pointer-events:none;
+    padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(11,16,28,.96);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,.08);
+    box-shadow:0 -8px 24px rgba(0,0,0,.35);
+    touch-action:pan-y;
   }
   #affiliate-banner-slot:empty{display:none}
   #affiliate-banner-slot .ah-ad{
@@ -248,16 +255,14 @@
     margin:0 auto;
     width:100%;
     max-width:720px;
-    pointer-events:auto;
   }
-  #affiliate-banner-slot .ah-ad__card{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  #affiliate-banner-slot .ah-ad__card{box-shadow:none}
   #affiliate-banner-slot .ah-ad__badge{color:#ffd7b0;background:#3a2413}
-  #affiliate-banner-slot .ah-ad__close{background:var(--card);color:var(--muted)}
   #affiliate-banner-slot .ah-ad__dot::before{background:rgba(255,255,255,.28)}
   #affiliate-banner-slot .ah-ad__dot.is-active::before{background:#ff8a3d}
-  /* 하단 고정 배너가 본문 끝을 가리지 않도록 배너 높이(위젯이 --ah-ad-height 로 알려 줌) + 여유만큼 여백 확보 */
+  /* 도킹 바가 본문 끝을 가리지 않도록 배너 높이(위젯이 --ah-ad-height 로 알려 줌) + 바 여백(8+10px) + 여유만큼 여백 확보 */
   body:has(#affiliate-banner-slot .ah-ad) .wrap{
-    padding-bottom:calc(var(--ah-ad-height, 104px) + 30px + env(safe-area-inset-bottom,0px));
+    padding-bottom:calc(var(--ah-ad-height, 104px) + 48px + env(safe-area-inset-bottom,0px));
   }
   .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
   .sec-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;flex:none}
@@ -2496,7 +2501,7 @@
   });
 })();
 </script>
-<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.0" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="10" data-interval="10000"></script>
+<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.1" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="10" data-interval="10000"></script>
 <script>
 /* PWA 서비스 워커 등록 — 첫 화면 로딩을 방해하지 않도록 load 이후에 */
 (function () {
