@@ -258,8 +258,6 @@
   }
   #affiliate-banner-slot .ah-ad__card{box-shadow:none}
   #affiliate-banner-slot .ah-ad__badge{color:#ffd7b0;background:#3a2413}
-  #affiliate-banner-slot .ah-ad__dot::before{background:rgba(255,255,255,.28)}
-  #affiliate-banner-slot .ah-ad__dot.is-active::before{background:#ff8a3d}
   /* 도킹 바가 본문 끝을 가리지 않도록 배너 높이(위젯이 --ah-ad-height 로 알려 줌) + 바 여백(8+10px) + 여유만큼 여백 확보 */
   body:has(#affiliate-banner-slot .ah-ad) .wrap{
     padding-bottom:calc(var(--ah-ad-height, 104px) + 48px + env(safe-area-inset-bottom,0px));
@@ -2501,7 +2499,7 @@
   });
 })();
 </script>
-<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.1" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="10" data-interval="10000"></script>
+<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.2" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="10" data-interval="10000"></script>
 <script>
 /* PWA 서비스 워커 등록 — 첫 화면 로딩을 방해하지 않도록 load 이후에 */
 (function () {
