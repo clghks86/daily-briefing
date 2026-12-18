@@ -237,7 +237,7 @@
      배너가 붕 뜨거나 아래로 본문 글씨가 비치지 않는다. */
   #affiliate-banner-slot{
     position:fixed;left:0;right:0;bottom:0;z-index:70;
-    padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));
+    padding:4px 8px calc(2px + env(safe-area-inset-bottom,0px));
     /* iOS Safari 는 position:fixed + backdrop-filter 조합에서 스크롤 뒤 띠를 다시 그리지 않아
        배너가 통째로 사라진 것처럼 보인다. 그래서 흐림 없이 불투명 배경으로 채운다. */
     background:#0b101c;
@@ -264,9 +264,9 @@
   }
   #affiliate-banner-slot .ah-ad__card{box-shadow:none}
   #affiliate-banner-slot .ah-ad__badge{color:#ffd7b0;background:#3a2413}
-  /* 도킹 바가 본문 끝을 가리지 않도록 배너 높이(위젯이 --ah-ad-height 로 알려 줌) + 바 여백(8+10px) + 여유만큼 여백 확보 */
+  /* 도킹 바가 본문 끝을 가리지 않도록 배너 높이(위젯이 --ah-ad-height 로 알려 줌) + 바 여백(4+2px) + 여유(12px)만큼만 여백 확보 */
   body:has(#affiliate-banner-slot .ah-ad) .wrap{
-    padding-bottom:calc(var(--ah-ad-height, 104px) + 48px + env(safe-area-inset-bottom,0px));
+    padding-bottom:calc(var(--ah-ad-height, 72px) + 18px + env(safe-area-inset-bottom,0px));
   }
   .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
   .sec-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;flex:none}
@@ -775,7 +775,7 @@
 <div id="affiliate-banner-slot"></div>
 <script>
 (function () {
-  var SRC = 'https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.3';
+  var SRC = 'https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.4';
   var tries = 0;
   function load() {
     if (document.querySelector('script[data-ah-loaded="1"]')) return;
