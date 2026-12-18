@@ -243,7 +243,7 @@
     background:#0b101c;
     border-top:1px solid rgba(255,255,255,.08);
     box-shadow:0 -8px 24px rgba(0,0,0,.35);
-    touch-action:pan-y;
+    touch-action:pan-x pan-y; /* 배너 트랙의 좌우 밀기와 페이지 세로 스크롤을 모두 허용 */
     /* 고정 띠를 GPU 합성 레이어로 올려 스크롤·바운스 중에도 다시 그려지게 한다 */
     -webkit-transform:translate3d(0,0,0);
     transform:translate3d(0,0,0);
