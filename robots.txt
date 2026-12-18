@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daily-briefing-284d5.web.app/sitemap.xml
