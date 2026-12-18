@@ -79,7 +79,7 @@ bash deploy.sh
 
 - 화면 **하단 고정**(`#affiliate-banner-slot` — `position:fixed; bottom:0; z-index:70`)에 수익링크 허브의 자체 배너 SDK(`https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js`)를 `data-app="daily-briefing"`·`data-count="10"`·`data-interval="10000"` 으로 붙입니다. 목록을 받아 **10초마다 자동으로 롤링**하고, 좌우 스와이프로 다음/이전 배너로 넘깁니다(점(dot) 인디케이터는 그리지 않습니다). 배너 문구·이미지·로테이션·노출/클릭 통계는 허브 관리 화면(「배너 광고」)에서 바꿉니다.
 - 슬롯 자체가 화면 맨 아래(`bottom:0`)에 딱 붙는 **도킹 바**입니다 — 불투명 다크 배경(`rgba(11,16,28,.96)` + `backdrop-filter: blur(12px)`), 상단 구분선, `env(safe-area-inset-bottom)` 까지 같은 배경으로 채워 배너가 붕 뜨거나 아래로 본문이 비치지 않습니다. 위젯이 재는 배너 높이를 CSS 변수 `--ah-ad-height` 로 받아 `main.wrap` 의 `padding-bottom` 을 배너 높이 + 48px + safe-area 만큼 늘려, 맨 아래 콘텐츠와 푸터가 배너에 가리지 않습니다.
-- 위젯 `ad-banner.js?v=1.5.2`: 모바일 좌우 스와이프로 다음/이전 배너 전환(수평 36px 이상), 스와이프 직후 클릭 억제. `×` 닫기 버튼은 기본으로 그리지 않습니다(`data-closable="true"` 일 때만). v1.5.2에서 점(dot) 인디케이터·`visibilitychange` 타이머 정지를 빼고 카드 포커스 아웃라인을 없앴습니다. 서비스 워커 캐시 `db-pwa-v11`.
+- 위젯 `ad-banner.js?v=1.5.3`: 모바일 좌우 스와이프로 다음/이전 배너 전환(수평 36px 이상), 스와이프 직후 클릭 억제. `×` 닫기 버튼은 기본으로 그리지 않습니다(`data-closable="true"` 일 때만). v1.5.2에서 점(dot) 인디케이터·`visibilitychange` 타이머 정지를 빼고 카드 포커스 아웃라인을 없앴고, v1.5.3에서 터치 뒤 주황 테두리(고정 hover)를 없애고 rotate 타임아웃·재시도·로컬 캐시로 배너가 사라지지 않게 했습니다. 하단 고정 띠는 iOS Safari 의 `backdrop-filter` 버그를 피해 불투명 배경+GPU 레이어로 그립니다. 서비스 워커 캐시 `db-pwa-v12`.
 - `index.html` 끝의 스크립트 태그 하나로 동작하고, 배너가 없거나 허브에 못 닿으면 슬롯이 `:empty` 로 숨고 여백도 늘지 않습니다. 대가성 고지 문구는 서버가 배너와 함께 내려 줍니다.
 - 안드로이드 앱 WebView(`; wv)`, `window.Android` 등)에서는 SDK가 스스로 빠지고, 서비스 워커(`sw.js`)는 외부 출처(`macmini.tail117303.ts.net`) 요청을 가로채지 않아 그대로 통과합니다.
 - 배너 색은 대시보드 다크 테마 변수(`--card`·`--line`·`--txt`)에 맞춰 `#affiliate-banner-slot .ah-ad` 에서 덮어썼고, 데스크톱에서는 가운데 정렬된 최대 720px 폭으로 보입니다.

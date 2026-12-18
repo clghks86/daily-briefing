@@ -238,12 +238,18 @@
   #affiliate-banner-slot{
     position:fixed;left:0;right:0;bottom:0;z-index:70;
     padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));
-    background:rgba(11,16,28,.96);
-    -webkit-backdrop-filter:blur(12px);
-    backdrop-filter:blur(12px);
+    /* iOS Safari 는 position:fixed + backdrop-filter 조합에서 스크롤 뒤 띠를 다시 그리지 않아
+       배너가 통째로 사라진 것처럼 보인다. 그래서 흐림 없이 불투명 배경으로 채운다. */
+    background:#0b101c;
     border-top:1px solid rgba(255,255,255,.08);
     box-shadow:0 -8px 24px rgba(0,0,0,.35);
     touch-action:pan-y;
+    /* 고정 띠를 GPU 합성 레이어로 올려 스크롤·바운스 중에도 다시 그려지게 한다 */
+    -webkit-transform:translate3d(0,0,0);
+    transform:translate3d(0,0,0);
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    will-change:transform;
   }
   #affiliate-banner-slot:empty{display:none}
   #affiliate-banner-slot .ah-ad{
@@ -764,8 +770,30 @@
   </footer>
 </main>
 
-<!-- 수익링크 허브 자체 배너 — SDK(ad-banner.js)가 화면 하단 고정 슬롯에 렌더한다 (10개·10초 롤링) -->
+<!-- 수익링크 허브 자체 배너 — SDK(ad-banner.js)가 화면 하단 고정 슬롯에 렌더한다 (10개·10초 롤링)
+     로드에 실패하면(네트워크·퍼미션) 1.5초 간격으로 두 번 더 시도한다 — 한 번 실패로 배너가 비지 않게. -->
 <div id="affiliate-banner-slot"></div>
+<script>
+(function () {
+  var SRC = 'https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.3';
+  var tries = 0;
+  function load() {
+    if (document.querySelector('script[data-ah-loaded="1"]')) return;
+    var s = document.createElement('script');
+    s.src = SRC + (tries ? '&r=' + tries : '');
+    s.async = true;
+    s.setAttribute('data-app', 'daily-briefing');
+    s.setAttribute('data-target', '#affiliate-banner-slot');
+    s.setAttribute('data-count', '10');
+    s.setAttribute('data-interval', '10000');
+    s.onerror = function () {
+      if (tries < 2) { tries += 1; setTimeout(load, 1500); }
+    };
+    document.body.appendChild(s);
+  }
+  load();
+})();
+</script>
 
 <!-- iOS Safari 최초 1회 — 홈 화면에 추가(PWA) 안내 -->
 <div class="a2hs" id="iosA2HS" role="dialog" aria-modal="false" aria-labelledby="iosA2HSTitle" aria-describedby="iosA2HSDesc">
@@ -2499,7 +2527,7 @@
   });
 })();
 </script>
-<script src="https://macmini.tail117303.ts.net/affiliate-hub/sdk/ad-banner.js?v=1.5.2" data-app="daily-briefing" data-target="#affiliate-banner-slot" data-count="10" data-interval="10000"></script>
+<!-- 자체 배너는 위 슬롯 옆 인라인 로더가 불러온다(실패 시 재시도). 아래 정적 태그는 중복 로드를 막기 위해 제거했다. -->
 <script>
 /* PWA 서비스 워커 등록 — 첫 화면 로딩을 방해하지 않도록 load 이후에 */
 (function () {
