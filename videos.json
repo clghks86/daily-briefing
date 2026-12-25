@@ -5,8 +5,18 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-24T10:09:54+09:00",
+  "updated_at": "2026-12-25T10:10:18+09:00",
   "longform": [
+    {
+      "id": "FluofMDc-rk",
+      "title": "코스피는 올랐지만 코스닥은 하락 | 12월 24일 장마감 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=FluofMDc-rk",
+      "thumbnail": "https://i.ytimg.com/vi/FluofMDc-rk/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-24T18:53:24+09:00",
+      "date": "2026-12-24",
+      "duration_min": 8
+    },
     {
       "id": "PjEmlIOpWMk",
       "title": "코스피 반등에도 코스닥은 하락 | 12월 23일 장마감 브리핑 (8분)",
@@ -16,19 +26,19 @@
       "published": "2026-12-23T18:54:36+09:00",
       "date": "2026-12-23",
       "duration_min": 8
-    },
-    {
-      "id": "melDk7ebvJc",
-      "title": "반도체 충격에 코스피 2.21% 하락 | 12월 22일 장마감 브리핑 (8분)",
-      "url": "https://www.youtube.com/watch?v=melDk7ebvJc",
-      "thumbnail": "https://i.ytimg.com/vi/melDk7ebvJc/hqdefault.jpg",
-      "kind": "longform",
-      "published": "2026-12-22T18:54:56+09:00",
-      "date": "2026-12-22",
-      "duration_min": 8
     }
   ],
   "shorts": [
+    {
+      "id": "4Y7rdq7wEUU",
+      "title": "데일리 브리핑 2026-12-25 | 산타랠리 첫날 다우 +0.86%·반도체는 -0.90% #Shorts",
+      "url": "https://www.youtube.com/shorts/4Y7rdq7wEUU",
+      "thumbnail": "https://i.ytimg.com/vi/4Y7rdq7wEUU/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-25T09:56:46+09:00",
+      "date": "2026-12-25",
+      "duration_min": null
+    },
     {
       "id": "eC6CYMtYdhM",
       "title": "데일리 브리핑 2026-12-24 | 뉴욕 반도체 +1.75% 반등·코스피 +1.17% 상승 #Shorts",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-23T09:56:29+09:00",
       "date": "2026-12-23",
-      "duration_min": null
-    },
-    {
-      "id": "Je0t9Rj63q4",
-      "title": "데일리 브리핑 2026-12-22 | 뉴욕 나흘째 랠리·코스피 -1.03% #Shorts",
-      "url": "https://www.youtube.com/shorts/Je0t9Rj63q4",
-      "thumbnail": "https://i.ytimg.com/vi/Je0t9Rj63q4/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-22T09:56:33+09:00",
-      "date": "2026-12-22",
       "duration_min": null
     }
   ]
