@@ -5,8 +5,18 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-30T10:19:48+09:00",
+  "updated_at": "2026-12-31T10:11:27+09:00",
   "longform": [
+    {
+      "id": "M-dJPEFfpzU",
+      "title": "코스피는 하락, 코스닥은 상승 | 12월 30일 장마감 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=M-dJPEFfpzU",
+      "thumbnail": "https://i.ytimg.com/vi/M-dJPEFfpzU/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-30T18:55:51+09:00",
+      "date": "2026-12-30",
+      "duration_min": 8
+    },
     {
       "id": "QYZHyN_L6vQ",
       "title": "코스닥 3.27% 급등, 코스피 5,200선 회복 | 12월 29일 장마감 브리핑 (8분)",
@@ -16,19 +26,19 @@
       "published": "2026-12-29T18:54:12+09:00",
       "date": "2026-12-29",
       "duration_min": 8
-    },
-    {
-      "id": "JMmu-Mmbl5E",
-      "title": "코스피 2.05퍼센트 하락, 코스닥은 보합 | 12월 28일 장마감 브리핑 (8분)",
-      "url": "https://www.youtube.com/watch?v=JMmu-Mmbl5E",
-      "thumbnail": "https://i.ytimg.com/vi/JMmu-Mmbl5E/hqdefault.jpg",
-      "kind": "longform",
-      "published": "2026-12-28T18:55:40+09:00",
-      "date": "2026-12-28",
-      "duration_min": 8
     }
   ],
   "shorts": [
+    {
+      "id": "_WVJRq71pVw",
+      "title": "연말 휴장, 코스피 5,177 마감·다우 5만선 하회·비트코인 5만달러 근접 | 2026-12-31 #Shorts",
+      "url": "https://www.youtube.com/shorts/_WVJRq71pVw",
+      "thumbnail": "https://i.ytimg.com/vi/_WVJRq71pVw/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2026-12-31T09:56:49+09:00",
+      "date": "2026-12-31",
+      "duration_min": null
+    },
     {
       "id": "Ri6ePcEax0Y",
       "title": "데일리 브리핑 2026-12-30 | 마지막 거래일 코스피 -1.5%·반도체 급락·10년물 5.06% #Shorts",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-29T09:56:39+09:00",
       "date": "2026-12-29",
-      "duration_min": null
-    },
-    {
-      "id": "8wUNPnA55IA",
-      "title": "데일리 브리핑 2026-12-28 | 코스피 1%대 하락 출발·배당 막차·양도세 매도일 #Shorts",
-      "url": "https://www.youtube.com/shorts/8wUNPnA55IA",
-      "thumbnail": "https://i.ytimg.com/vi/8wUNPnA55IA/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-28T09:56:41+09:00",
-      "date": "2026-12-28",
       "duration_min": null
     }
   ]
