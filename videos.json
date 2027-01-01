@@ -5,8 +5,18 @@
     "id": "UCFbzRm9Limc3Qz-Ux-EB3lg",
     "url": "https://www.youtube.com/@dailybriefingkr"
   },
-  "updated_at": "2026-12-31T10:11:27+09:00",
+  "updated_at": "2027-01-01T10:13:10+09:00",
   "longform": [
+    {
+      "id": "3dGbsiDGMaU",
+      "title": "코스피는 하락, 코스닥은 상승으로 마감한 2026년 | 12월 31일 장마감 브리핑 (8분)",
+      "url": "https://www.youtube.com/watch?v=3dGbsiDGMaU",
+      "thumbnail": "https://i.ytimg.com/vi/3dGbsiDGMaU/hqdefault.jpg",
+      "kind": "longform",
+      "published": "2026-12-31T18:54:02+09:00",
+      "date": "2026-12-31",
+      "duration_min": 8
+    },
     {
       "id": "M-dJPEFfpzU",
       "title": "코스피는 하락, 코스닥은 상승 | 12월 30일 장마감 브리핑 (8분)",
@@ -16,19 +26,19 @@
       "published": "2026-12-30T18:55:51+09:00",
       "date": "2026-12-30",
       "duration_min": 8
-    },
-    {
-      "id": "QYZHyN_L6vQ",
-      "title": "코스닥 3.27% 급등, 코스피 5,200선 회복 | 12월 29일 장마감 브리핑 (8분)",
-      "url": "https://www.youtube.com/watch?v=QYZHyN_L6vQ",
-      "thumbnail": "https://i.ytimg.com/vi/QYZHyN_L6vQ/hqdefault.jpg",
-      "kind": "longform",
-      "published": "2026-12-29T18:54:12+09:00",
-      "date": "2026-12-29",
-      "duration_min": 8
     }
   ],
   "shorts": [
+    {
+      "id": "4xnd1dIKE_s",
+      "title": "신정 휴장, 코스피 5,177 마감·다우 4일 연속 하락·비트코인 4.9만달러 | 2027-01-01 #Shorts",
+      "url": "https://www.youtube.com/shorts/4xnd1dIKE_s",
+      "thumbnail": "https://i.ytimg.com/vi/4xnd1dIKE_s/hqdefault.jpg",
+      "kind": "shorts",
+      "published": "2027-01-01T09:56:52+09:00",
+      "date": "2027-01-01",
+      "duration_min": null
+    },
     {
       "id": "_WVJRq71pVw",
       "title": "연말 휴장, 코스피 5,177 마감·다우 5만선 하회·비트코인 5만달러 근접 | 2026-12-31 #Shorts",
@@ -47,16 +57,6 @@
       "kind": "shorts",
       "published": "2026-12-30T09:56:49+09:00",
       "date": "2026-12-30",
-      "duration_min": null
-    },
-    {
-      "id": "yR4oFr_n7r8",
-      "title": "데일리 브리핑 2026-12-29 | 배당락일에도 코스피 1.3%↑·반도체 반등·5,200 회복 #Shorts",
-      "url": "https://www.youtube.com/shorts/yR4oFr_n7r8",
-      "thumbnail": "https://i.ytimg.com/vi/yR4oFr_n7r8/hqdefault.jpg",
-      "kind": "shorts",
-      "published": "2026-12-29T09:56:39+09:00",
-      "date": "2026-12-29",
       "duration_min": null
     }
   ]
